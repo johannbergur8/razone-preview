@@ -97,6 +97,38 @@ picture{display:contents}
  .hero[data-slide="1"]:after{background:linear-gradient(0deg,#050709b5,#0d12134d 42%,transparent 75%)}
  .feature img{object-position:50% 12%}
 }
+
+/* Colour selection on the catalogue cards */
+.tones{display:flex;flex-wrap:wrap;align-items:center;margin:5px 0 0 -4px;gap:0}
+.tones button{display:grid;place-content:center;width:32px;height:36px;flex:none}
+.tones button .dot{width:18px;height:18px;outline:1px solid transparent;outline-offset:3px;border-color:#21180b17}
+.tones button[aria-pressed=true] .dot{outline-color:var(--ink)}
+.tones button[aria-pressed=false]:hover .dot{outline-color:#acaaa5}
+.tone-name{display:flex;align-items:center;gap:7px;font-size:.86rem;letter-spacing:-.01em;color:var(--muted);margin-left:8px;line-height:1.45}
+.tone-name:only-child{margin:0 0 0 6px;min-height:36px}
+.item-info{flex-direction:column;gap:4px}
+.item-info span{color:var(--muted)}
+.item-info h3{font-weight:700}
+.tile .zip-model{object-position:50% 31%}
+.crop.zip img{filter:brightness(1.025)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:2px;align-self:center;background:#fff}
+.trio button{display:block;width:100%;position:relative}
+.trio button img{height:auto;position:static;width:100%;aspect-ratio:357/724}
+.trio button:focus-visible{outline-offset:-3px;outline:2px solid #fff}
+.look:has(.trio){background:#ecebea}
+.look:has(.trio) .arrows{pointer-events:none}
+.look:has(.trio) .circle{pointer-events:auto}
+@media(min-width:1120px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:861px) and (max-width:1119px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1119px){.grid:has(.item:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .tones{margin-top:2px;row-gap:0}.tones button{width:32px;height:36px}.tones button .dot{width:16px;height:16px}
+ .tone-name{font-size:.8rem;margin-left:5px;flex-basis:100%}
+ .tone-name:only-child{min-height:36px}.mini-info,.line-info{min-width:0}
+ .cart-item .between{flex-wrap:wrap;gap:5px}.cart-item .between span{white-space:nowrap}
+ .look:has(.trio) .arrows{bottom:7px;left:9px;right:9px}
+}
+@media(max-width:365px){.tones button{width:30px}}
 </style>
 
 </head>
@@ -185,18 +217,25 @@ const topics=[
  ['RAZONE &nbsp; / &nbsp; VIÐ SJÓINN','Pastellitir','Skoða litina'],
  ['RAZONE &nbsp; / &nbsp; Á VELLINUM','Kragabolur','Skoða bolinn']
 ];
-const colors={black:['Svartur','#222120'],brown:['Dökkbrúnn','#4a3026'],mint:['Mintugrænn','#a3e2d4'],pink:['Ljósbleikur','#f2b7c5']};
+const colors={black:['Svartur','#222120'],brown:['Dökkbrúnn','#4a3026'],cream:['Kremhvítur','#eee0ca'],mint:['Mintugrænn','#a3e2d4'],pink:['Ljósbleikur','#f2b7c5']};
 const types={all:'Allar vörur',hood:'Hettupeysur',tee:'Bolir',pant:'Buxur'};
 const sizes=['XS','S','M','L','XL','XXL'];
 const catalog={
+ zip:{name:'Rennd hettupeysa',price:14990,cat:'hood',desc:'Rúmar ermar, þétt stroff og stór, djúp hetta án reima. Rennilásinn opnast bæði að ofan og neðan. Tvöfalt hvítt R er saumað á vinstra brjóst.',fit:'Vítt snið með lágum axlasaumum. Bolurinn er aðeins styttri en á hettupeysunni án renniláss og stroffið situr við mjaðmir.',colors:['cream','brown','black']},
  hood:{name:'Hettupeysa',price:14990,cat:'hood',desc:'Vítt snið með lágum axlasaumum, stórum vasa að framan og djúpri, tvöfaldri hettu án reima. Hvítt R á vinstra brjósti.',fit:'Rúmgóð yfir axlir og bol. Veldu venjulega stærð fyrir vítt snið.',colors:['black','brown','mint','pink']},
  pant:{name:'Víðar buxur',price:11990,cat:'pant',desc:'Víðar joggingbuxur með teygju í mitti og hliðarvösum. Beinar skálmar án stroffs sem leggjast mjúklega yfir skóna. Hvítt R á vinstra læri.',fit:'Rúmar yfir mjaðmir og síðar í skálmum. Veldu stærð eftir mitti.',colors:['black','brown','mint','pink']},
  tee:{name:'Razone bolur',price:6990,cat:'tee',desc:'Víður stuttermabolur með kringdu hálsmáli og lágum axlasaumum. Veldu einfalt eða tvöfalt R í nafninu.',fit:'Beint, rúmgott snið með víðum ermum sem ná niður að olnboga.',colors:['mint','brown']},
  polo:{name:'Kragabolur',price:9990,cat:'tee',desc:'Dökkbrúnn bolur með fíngerðum röndum og rjómalituðum kraga. Mjóar ljósar línur fylgja öxlunum og tvöfalt R situr á vinstra brjósti.',fit:'Laust snið með opnu V-hálsmáli og víðum stuttum ermum.',colors:['brown']}
 };
 const marks=['','Einfalt R','Tvöfalt R'];
-const goods=['hood-black','polo-brown','tee-mint','hood-pink','pant-black','hood-brown','pant-mint','tee-brown','hood-mint','pant-brown','pant-pink'];
+const order=['zip','hood','pant','tee','polo'];
+const goods=order.flatMap(kind=>catalog[kind].colors.map(col=>kind+'-'+col));
+const preferred={zip:'cream',hood:'black',pant:'brown',tee:'mint',polo:'brown'};
+const chosen={};
 const images={
+ 'zip-cream':['zip',2061,763,31,0,665,763,84],
+ 'zip-brown':['zip',2061,763,696,0,659,763,84],
+ 'zip-black':['zip',2061,763,1355,0,673,763,84],
  'hood-black':['dokkar',1670,942,20,0,815,942,83],
  'hood-brown':['dokkar',1670,942,835,0,815,942,83],
  'hood-mint':['ljosar',1660,842,107,41,706,801,80],
@@ -208,9 +247,9 @@ const images={
 [...catalog.pant.colors].forEach((k,i)=>images['pant-'+k]=['buxur',2172,724,37+i*528,0,506,724,70]);
 function product(id,m){
  const [kind,col]=id.split('-'), base=catalog[kind], dark=['black','brown'].includes(col);
- const mark=kind==='tee'?(m===2?2:1):dark?2:1;
+ const mark=kind==='tee'?(m===2?2:1):(dark||kind==='zip')?2:1;
  const info=kind==='tee'?(dark?'Stórt merki fyrir miðju.':'Lítið merki á vinstra brjósti.'):'';
- const photo=kind==='polo'?4:kind==='tee'?(dark?3:2):dark?0:1;
+ const photo=kind==='zip'?null:kind==='polo'?4:kind==='tee'?(dark?3:2):dark?0:1;
  const index=kind==='tee'?mark-1:kind==='polo'?0:base.colors.indexOf(col)%2;
  return {...base,id,kind,col,mark,photo,info,index,shade:colors[col][0],key:id+'-'+mark};
 }
@@ -250,11 +289,41 @@ function sync(){
 function toast(text){
  const box=$('#notice');box.textContent=text;box.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>box.classList.remove('on'),1700)
 }
+const modelSrc=p=>p.kind==='zip'?''+p.id+'.webp':studio(p.photo);
+// Keep the full colour and logo key for deep links, favourites and basket lines.
+// Only the catalogue and search results collapse variants into one style.
+function grouped(variants){
+ const groups=new Map();
+ for(const p of variants){
+  if(!groups.has(p.kind))groups.set(p.kind,[]);
+  groups.get(p.kind).push(p);
+ }
+ return [...groups.values()].map(items=>{
+  const kind=items[0].kind, selected=chosen[kind];
+  const p=items.find(x=>x.col===selected?.col)||items.find(x=>x.col===preferred[kind])||items[0];
+  return {...product(p.id,selected?.mark),visibleColors:items.map(x=>x.col)};
+ });
+}
 function card(p){
- return '<article class="item"><a data-a="product" data-v="'+p.key+'" href="#vara/'+p.key+'"><div class="tile">'+picture(p)+'<img class="wear '+(p.photo<2?'portrait':'')+(p.kind==='pant'?' leg':'')+'" loading="lazy" alt="" src="'+studio(p.photo)+'" style="--side:'+(p.index?'-85%':'0')+';object-position:'+(p.index?100:0)+'% center"><span class="quick">'+icon('plus')+'</span></div><div class="item-info"><h3>'+p.name+'</h3><span>'+money(p.price)+'</span></div><div class="shade">'+swatch(p.col)+p.shade+'</div></a>'+saveBtn(p)+'</article>';
+ const modelClass=p.kind==='zip'?'zip-model':p.photo<2?'portrait'+(p.kind==='pant'?' leg':''):'';
+ const modelStyle=p.kind==='zip'?'':' style="--side:'+(p.index?'-85%':'0')+';object-position:'+(p.index?100:0)+'% center"';
+ const options=p.colors.length>1?p.visibleColors.map(col=>'<button data-a="tone" data-v="'+product(p.kind+'-'+col,p.mark).key+'" aria-label="'+colors[col][0]+'" title="'+colors[col][0]+'" aria-pressed="'+(p.col===col)+'">'+swatch(col)+'</button>').join(''):'';
+ return '<article class="item" data-style="'+p.kind+'"><a data-a="product" data-v="'+p.key+'" href="#vara/'+p.key+'"><div class="tile">'+picture(p)+'<img class="wear '+modelClass+'" loading="lazy" alt="" src="'+modelSrc(p)+'"'+modelStyle+'><span class="quick">'+icon('plus')+'</span></div><div class="item-info"><h3>'+p.name+'</h3><span>'+money(p.price)+'</span></div></a>'+saveBtn(p)+'<div class="tones" role="group" aria-label="Litur · '+p.name+'">'+options+'<span class="tone-name">'+(options?'':swatch(p.col))+p.shade+'</span></div></article>';
+}
+function selectVariant(p,focus=false){
+ chosen[p.kind]=p;
+ const el=grid.querySelector('[data-style="'+p.kind+'"]');
+ if(!el||el.querySelector('a').dataset.v===p.key||filter.colors.length&&!filter.colors.includes(p.col))return;
+ const group=matches(filter).find(x=>x.kind===p.kind);
+ if(!group)return;
+ const wasOrigin=el.contains(lastFocus);
+ el.outerHTML=card(group);
+ const updated=grid.querySelector('[data-style="'+p.kind+'"]');
+ if(wasOrigin)lastFocus=updated.querySelector('a');
+ if(focus)updated.querySelector('[data-a="tone"][aria-pressed="true"]')?.focus({preventScroll:true});
 }
 function matches(f){
- const list=all.filter(p=>(f.cat==='all'||p.cat===f.cat)&&(!f.colors.length||f.colors.includes(p.col)));
+ const list=grouped(all.filter(p=>(f.cat==='all'||p.cat===f.cat)&&(!f.colors.length||f.colors.includes(p.col))));
  if(f.sort!=='default')list.sort((a,b)=>(a.price-b.price)*(f.sort==='asc'?1:-1));return list;
 }
 const categories=Object.entries(types);
@@ -296,7 +365,8 @@ function show(type,title,html,wide='',back=false){
  panel.scrollTop=0;
 }
 function listItem(p,heart=false){
- return '<div class="small-item"><button class="small-link" data-a="product" data-v="'+p.key+'"><span class="mini">'+picture(p)+'</span><span class="mini-info"><strong>'+p.name+'</strong><span>'+p.shade+' · '+marks[p.mark]+'</span><span>'+money(p.price)+'</span></span></button>'+(heart?saveBtn(p,'tool'):icon('next'))+'</div>'
+ const label=p.visibleColors?.length>1?p.visibleColors.map(swatch).join(' ')+' '+p.visibleColors.length+' litir':p.shade+' · '+marks[p.mark];
+ return '<div class="small-item"><button class="small-link" data-a="product" data-v="'+p.key+'"><span class="mini">'+picture(p)+'</span><span class="mini-info"><strong>'+p.name+'</strong><span>'+label+'</span><span>'+money(p.price)+'</span></span></button>'+(heart?saveBtn(p,'tool'):icon('next'))+'</div>'
 }
 function wish(){
  show('wishlist','Óskalisti','<div class="pad results">'+(saved.length?saved.map(k=>listItem(fromKey(k),true)).join(''):'<div class="empty">'+icon('heart')+'<h3>Óskalistinn er tómur</h3><p>Ýttu á hjartað við flík til að vista hana hér.</p>'+btn('go','Skoða vörur','btn','all')+'</div>')+'</div>')
@@ -309,19 +379,22 @@ function search(){
 }
 function results(){
  const words=queryNorm(query).split(/\s+/).map(q=>q.replace(/(urnar|ir|ur|ar|an|um|a|i|t)$/,''));
- const hits=all.filter(p=>{
- const alias={black:'svartur svört svartar black',brown:'brúnn brúnt brúnar brown',mint:'minta mintugrænn grænn mint',pink:'bleik bleikur bleikt pink'};
- const s=queryNorm([p.name,p.shade,alias[p.col],types[p.cat],p.desc,p.kind==='hood'?'hoodie':p.kind==='pant'?'sweatpants':'bolur',p.kind==='tee'?'einfalt tvöfalt':marks[p.mark],'razone'].join(' '));return words.every(q=>s.includes(q))
- });
+ const alias={black:'svartur svört svartar black',brown:'brúnn brúnt brúnar brown espresso',cream:'kremuð kremað kremuðum krem cream creme ivory rjómahvít',mint:'minta mintugrænn grænn mint',pink:'bleik bleikur bleikt pink'};
+ const keywords={zip:'rennd renndar rennilás rennilásapeysa zip zip-up hoodie',hood:'hoodie',pant:'sweatpants',tee:'bolur',polo:'bolur'};
+ const hits=grouped(all.filter(p=>{
+ const s=queryNorm([p.name,p.shade,alias[p.col],types[p.cat],p.desc,keywords[p.kind],p.kind==='tee'?'einfalt tvöfalt':marks[p.mark],'razone'].join(' '));return words.every(q=>s.includes(q))
+ }));
  $('#hits').innerHTML='<p class="sub" role="status">'+(query?'Niðurstöður ('+hits.length+')':'Allar vörur')+'</p>'+(hits.length?hits.map(p=>listItem(p)).join(''):'<p>Engar vörur fundust. Prófaðu annað leitarorð.</p>');
 }
 function detail(key,preserve=false){
  const p=fromKey(key);if(!p)return;
  if(!preserve){origin=view;pick=null;photoNum=0}
+ selectVariant(p);
  swapHash('#vara/'+p.key);
  document.title=p.name+' · '+p.shade+' — RAZONE';
  const more=p.kind==='tee'?'<div class="opt"><strong>Merki</strong><div class="marks">'+[1,2].map(m=>'<button data-a="variant" data-v="'+product(p.id,m).key+'" aria-pressed="'+(p.mark===m)+'"><img alt="" src="'+(m===1?'r':'rr')+'.svg">'+marks[m]+'</button>').join('')+'</div></div>':'';
- const set=['pant','hood'].includes(p.kind)?'<div class="pair"><h3>Passar við</h3>'+listItem(product((p.kind==='pant'?'hood':'pant')+'-'+p.col))+'</div>':'';
+ const pair=p.kind==='pant'?'hood':p.cat==='hood'?'pant':null;
+ const set=pair&&catalog[pair].colors.includes(p.col)?'<div class="pair"><h3>Passar við</h3>'+listItem(product(pair+'-'+p.col))+'</div>':'';
  const fields='<div class="detail-text"><div class="titleline"><h2>'+p.name+'</h2>'+saveBtn(p,'tool')+'</div><p class="amount">'+money(p.price)+'</p><p class="desc">'+p.desc+' '+p.info+'</p>'+
  '<div class="opt"><strong>Litur</strong> &nbsp; '+p.shade+'<div class="swatches">'+p.colors.map(c=>'<button data-a="variant" data-v="'+product(p.kind+'-'+c,p.mark).key+'" aria-pressed="'+(p.col===c)+'" aria-label="'+colors[c][0]+'" title="'+colors[c][0]+'">'+swatch(c)+'</button>').join('')+'</div></div>'+more+
  '<div class="opt"><div class="between"><strong>Stærð</strong>'+btn('sizes','Stærðir og snið','textlink')+'</div><div class="sizes">'+sizes.map(s=>'<button data-a="size" data-v="'+s+'" aria-pressed="'+(s===pick)+'">'+s+'</button>').join('')+'</div><span id="needSize" hidden role="alert">Veldu stærð til að halda áfram.</span></div>'+
@@ -330,11 +403,11 @@ function detail(key,preserve=false){
  gallery();
 }
 function gallery(){
- const p=fromKey($('.detail').dataset.key), pics=p.kind==='polo'?[null,4,5]:[null,p.photo];
+ const p=fromKey($('.detail').dataset.key), pics=p.kind==='polo'?[null,studio(4),studio(5)]:[null,modelSrc(p)];
  photoNum=(photoNum+pics.length)%pics.length;
  const num=pics[photoNum],place=p.index?'hægra':'vinstra';
- const caption=p.kind==='polo'?'':('<span class="onmodel">Flíkin er '+place+' megin á myndinni</span>');
- $('#gallery').innerHTML=(num===null?picture(p):'<img class="onfigure" src="'+studio(num)+'" alt="'+p.name+' á fyrirsætu">'+caption)+
+ const caption=['polo','zip'].includes(p.kind)?'':('<span class="onmodel">Flíkin er '+place+' megin á myndinni</span>');
+ $('#gallery').innerHTML=(num===null?picture(p):'<img class="onfigure" src="'+num+'" alt="'+p.name+' · '+p.shade+' á fyrirsætu">'+caption)+
  '<div class="gallery-nav">'+ib('image-prev','back','Fyrri vörumynd','circle')+'<div class="between">'+pics.map((x,i)=>'<button aria-label="Vörumynd '+(i+1)+'" aria-current="'+(i===photoNum)+'" data-a="imagemove" data-v="'+i+'"></button>').join('')+'</div>'+ib('image-next','next','Næsta vörumynd','circle')+'</div>';
 }
 const total=()=>cart.reduce((s,l)=>s+fromKey(l.key).price*l.qty,0);
@@ -361,15 +434,19 @@ const pages=[
  ['Mintugrænir bolir',['tee-mint-1','tee-mint-2']],
  ['Dökkbrúnir bolir',['tee-brown-1','tee-brown-2']],
  ['Kragabolur og dökkbrúnar buxur',['polo-brown-2','pant-brown-2']],
- ['Kragabolur og mintugrænar buxur',['polo-brown-2','pant-mint-1']]
+ ['Kragabolur og mintugrænar buxur',['polo-brown-2','pant-mint-1']],
+ ['Renndar hettupeysur',catalog.zip.colors.map(c=>'zip-'+c+'-2'),'zip']
 ];
 function book(i=0){
- look=(i+pages.length)%pages.length;const [name,keys]=pages[look];
- show('book','Myndabók','<div class="book-grid"><div class="look '+([2,3].includes(look)?'landscape':'')+'"><img src="'+studio(look)+'" alt="'+name+'"><div class="arrows">'+ib('look-prev','back','Fyrri mynd','circle')+ib('look-next','next','Næsta mynd','circle')+'</div></div><div class="look-info"><span class="eyebrow">RAZONE &nbsp; / &nbsp; '+(look+1)+' af 6</span><h2>'+name+'</h2>'+keys.map(k=>listItem(fromKey(k))).join('')+'</div></div>','book')
+ look=(i+pages.length)%pages.length;const [name,keys,layout]=pages[look];
+ const photo=layout==='zip'?'<div class="trio">'+keys.map(key=>{const p=fromKey(key);return btn('product','<img src="'+modelSrc(p)+'" alt="'+p.name+' · '+p.shade+'">','',p.key)}).join('')+'</div>':'<img src="'+studio(look)+'" alt="'+name+'">';
+ const products=keys.map(fromKey);
+ const rows=products.every(p=>p.kind==='tee')?products:grouped(products);
+ show('book','Myndabók','<div class="book-grid"><div class="look '+([2,3].includes(look)||layout==='zip'?'landscape':'')+'">'+photo+'<div class="arrows">'+ib('look-prev','back','Fyrri mynd','circle')+ib('look-next','next','Næsta mynd','circle')+'</div></div><div class="look-info"><span class="eyebrow">RAZONE &nbsp; / &nbsp; '+(look+1)+' af '+pages.length+'</span><h2>'+name+'</h2>'+rows.map(p=>listItem(p)).join('')+'</div></div>','book')
 }
 function info(type){
  const texts={
- about:['Um RAZONE','<img src="herferd.webp" alt="Hettupeysur RAZONE"><h3>Fyrsta línan</h3><p>Við byrjuðum á einni hettupeysu. Hún átti að vera rúm um axlirnar og með hettu sem hægt væri að draga vel fram yfir höfuðið.</p><p>Úr varð lína af hettupeysum, síðum buxum og bolum. Svartur og dökkbrúnn eru grunnlitirnir og við blöndum þeim við mintugrænt og ljósbleikt.</p><h3>Tvær útgáfur af R-inu</h3><div class="logos"><img src="r.svg" alt="Einfalt R"><img src="rr.svg" alt="Tvöfalt R"></div><p>Á sumum flíkum stendur R-ið eitt og sér. Á bolunum myndar það fyrsta stafinn í Razone.</p>'+btn('book','Skoða myndabók','btn')],
+ about:['Um RAZONE','<img src="herferd.webp" alt="Hettupeysur RAZONE"><h3>Fyrsta línan</h3><p>Við byrjuðum á einni hettupeysu. Hún átti að vera rúm um axlirnar og með hettu sem hægt væri að draga vel fram yfir höfuðið.</p><p>Úr varð lína af hettupeysum, síðum buxum og bolum. Við blöndum svörtu og dökkbrúnu við kremhvítt, mintugrænt og ljósbleikt.</p><h3>Tvær útgáfur af R-inu</h3><div class="logos"><img src="r.svg" alt="Einfalt R"><img src="rr.svg" alt="Tvöfalt R"></div><p>Á sumum flíkum stendur R-ið eitt og sér. Á bolunum myndar það fyrsta stafinn í Razone.</p>'+btn('book','Skoða myndabók','btn')],
  sizes:['Stærðir og snið','<p>Stærðir frá XS til XXL eru sýndar í forskoðun. Endanleg mál verða staðfest þegar prufurnar eru komnar.</p>'+Object.values(catalog).map(p=>'<h3>'+p.name+'</h3><p>'+p.fit+'</p>').join('')],
  info:['Pantanir og afhending','<p>Verslunin er í forskoðun. Þú getur sett flíkur í körfu og prófað að ganga frá henni án þess að greiða eða senda inn pöntun.</p><h3>Verð og sendingar</h3><p>Verð á síðunni eru til viðmiðunar. Endanleg verð, framboð, sendingarkostnaður og afhendingartími hafa ekki verið staðfest.</p><h3>Myndir</h3><p>Myndirnar eru gerðar með gervigreind til að sýna hönnunina. Litir, snið og útsaumur geta breyst við framleiðslu.</p>'],
  privacy:['Persónuvernd','<p>Þessi forskoðun geymir körfuna og óskalistann í vafranum þínum svo þau haldist þegar þú kemur aftur. Hægt er að tæma hvort tveggja með því að fjarlægja vörurnar.</p><p>Leit og prufupantanir fara fram í vafranum. Verslunin biður hvorki um kortaupplýsingar né heimilisfang.</p>']
@@ -399,6 +476,7 @@ function action(a,v,b){
  case 'prev':setSlide(slide-1);break;
  case 'hero':if(slide===0)go();else if(slide===1)go('all',['mint','pink']);else detail('polo-brown-2');break;
  case 'category':filter.cat=v;renderGrid();break;
+ case 'tone':selectVariant(fromKey(v),true);break;
  case 'go':go(v);break;
  case 'clear':filter.colors=[];filter.sort='default';renderGrid();break;
  case 'unsort':filter.sort='default';renderGrid();break;
