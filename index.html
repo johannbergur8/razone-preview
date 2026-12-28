@@ -142,7 +142,7 @@ picture{display:contents}
 .lines a[aria-current],.lines a:hover{color:var(--ink)}
 .lines a[aria-current]:after{content:"";height:2px;position:absolute;inset:auto 0 -1px;background:var(--ink)}
 .line-option{font-weight:700}
-.drop .line-option+.line-option,.linklist .line-option+.line-option{border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:17px}
+.drop .line-option:not(:has(+.line-option)),.linklist .line-option:not(:has(+.line-option)){border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:17px}
 .foot-nav>div:not(.foot-brand) a{color:#dad7d3;font-size:.95rem}
 .foot-nav a:hover{color:#fff}
 body[data-line="razone"] :is(.hero,.street-book),body[data-line="streetwear"] :is(.knit-intro,.cross-line){display:none}
@@ -197,14 +197,46 @@ body[data-line="razone"] .catalog{padding-bottom:clamp(30px,5vw,85px)}
  .knit-intro .headline{padding-bottom:29px;max-width:94%;margin-left:var(--inset)}
  .knit-intro h1{font-size:clamp(2.45rem,9.65vw,3.5rem);margin:.2em 0 .4em}
  .knit-intro .eyebrow{font-size:.69rem}
- .lines{gap:clamp(17px,6.5vw,35px)}
- .lines a{font-size:.72rem;letter-spacing:.08em}
+ .lines{gap:clamp(12px,4vw,32px);overflow-x:auto;justify-content:safe center}
+ .lines a{font-size:.72rem;letter-spacing:.06em}
  .foot-nav>div:not(.foot-brand) a{font-size:.88rem}
  .trio.knit{grid-template-columns:repeat(6,minmax(0,1fr));height:100%;min-height:0;grid-template-rows:3fr 2fr}
  .trio.knit button{grid-column:span 2;min-height:0}
  .trio.knit button:nth-child(-n+2){grid-column:span 3}
  .trio.knit button img{height:100%;object-fit:cover;object-position:50% 34%}
  .look.landscape:has(.trio.knit){height:55dvh;max-height:570px}
+}
+@media(max-width:360px){
+ .lines{gap:12px}
+ .lines a{letter-spacing:.015em}
+}
+/* The ideas gallery is independent of the product catalog. */
+body[data-line="hugmyndir"] main>section:not(.ideas),body:not([data-line="hugmyndir"]) .ideas{display:none}
+.ideas{padding:clamp(28px,3.7vw,72px) var(--gutter) clamp(48px,6vw,110px);min-height:calc(88svh - var(--head) - var(--rail))}
+.ideas h1{font-size:clamp(2.25rem,3.8vw,5rem)}
+.ideas p{margin:10px 0 clamp(23px,2.4vw,42px);line-height:1.45;color:var(--muted)}
+.idea-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px var(--gap)}
+.idea-card{text-align:left;align-self:start;cursor:zoom-in}
+.idea-card strong{display:block;font-size:clamp(1.05rem,1.35vw,1.5rem);font-weight:400;letter-spacing:-.035em;margin:13px 0 5px}
+.idea-caption{display:block;font-size:.94rem;line-height:1.45;color:var(--muted);text-wrap:pretty}
+.idea-photo{display:block;position:relative;aspect-ratio:7/8;background:var(--soft);overflow:hidden}
+.idea-photo img{position:absolute;inset:0;height:100%;object-fit:cover;transition:scale .35s ease}
+.idea-photo.denim img{object-position:56% center}
+.idea-photo.espresso img{width:242%;height:auto;left:-11%;top:-25%}
+@media(hover:hover){.idea-card:hover img{scale:1.035}}
+dialog.idea-view{margin:auto;width:min(94%,570px,max(320px,68dvh));height:fit-content;max-height:94dvh}
+dialog.idea-view:has(.espresso){width:min(94%,1090px,max(400px,calc(141dvh - 246px)))}
+.idea-view .panel-top h2{font-size:clamp(1.2rem,2vw,1.55rem)}
+.idea-full{overflow:hidden;min-height:0;background:var(--soft);touch-action:pan-y pinch-zoom}
+.idea-full img{max-height:calc(94dvh - 164px);object-fit:contain}
+.idea-full.indigo img{width:103%;margin-left:-1.7%}
+.idea-full.suede img{width:106%;margin-left:-2%}
+.idea-controls{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 14px;font-size:.94rem}
+.idea-controls .tool{width:44px}
+@media(max-width:900px){
+ .idea-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .idea-caption{font-size:.89rem}
+ .idea-card strong{margin:10px 0 3px}
 }
 </style>
 
@@ -243,12 +275,18 @@ body[data-line="razone"] .catalog{padding-bottom:clamp(30px,5vw,85px)}
 </nav>
 <div class="drop" id="drop" hidden></div>
 </div>
-<nav id="lines" class="lines" aria-label="Fatalínur">
+<nav id="lines" class="lines" aria-label="Fatalínur og hugmyndir">
 <a href="#razone" aria-current="page">RAZONE</a>
 <a href="#streetwear">RAZONE Streetwear</a>
+<a href="#hugmyndir">Hugmyndir</a>
 </nav>
 </header>
 <main>
+<section class="ideas" aria-labelledby="ideas-title">
+<h1 id="ideas-title" tabindex="-1">Hugmyndir</h1>
+<p>Þessar flíkur eru enn í mótun og eru ekki til sölu.</p>
+<div class="idea-grid"></div>
+</section>
 <section class="knit-intro" aria-label="RAZONE">
 <img src="prjon-hero.webp" alt="Dökkbrún rennd RAZONE-prjónapeysa með litlu útsaumuðu R-i" fetchpriority="high">
 <div class="headline">
@@ -290,7 +328,7 @@ body[data-line="razone"] .catalog{padding-bottom:clamp(30px,5vw,85px)}
 <footer>
 <div class="foot-nav">
 <div class="foot-brand"><a href="#" data-a="home" aria-label="Fara á forsíðu"><img src="razone.svg" alt="Razone"></a><span>Reykjavík, Ísland</span></div>
-<div><h3>Fatalínur</h3><a href="#razone">RAZONE</a><a href="#streetwear">RAZONE Streetwear</a><button data-a="go" data-v="all">Skoða vörur</button></div>
+<div><h3>Fatalínur</h3><a href="#razone">RAZONE</a><a href="#streetwear">RAZONE Streetwear</a><a href="#hugmyndir">Hugmyndir</a><button data-a="go" data-v="all">Skoða vörur</button></div>
 <div><h3>RAZONE</h3><button data-a="about">Um RAZONE</button><button data-a="book">Myndabók</button><button data-a="wishlist">Óskalisti</button></div>
 <div><h3>Upplýsingar</h3><button data-a="sizes">Stærðir og snið</button><button data-a="info">Pantanir og afhending</button><button data-a="privacy">Persónuvernd</button></div>
 </div>
@@ -313,7 +351,38 @@ const topics=[
  ['RAZONE &nbsp; / &nbsp; Á VELLINUM','Kragabolur','Skoða bolinn']
 ];
 const colors={black:['Svartur','#222120'],charcoal:['Dökkgrár','#565759'],brown:['Dökkbrúnn','#4a3026'],navy:['Dökkblár','#1d263d'],sand:['Sandlitur','#d8b998'],olive:['Ólífugrænn','#565c3d'],cream:['Kremhvítur','#eee0ca'],mint:['Mintugrænn','#a3e2d4'],pink:['Ljósbleikur','#f2b7c5']};
-const lineNames={razone:'RAZONE',streetwear:'RAZONE Streetwear'};
+const lineNames={razone:'RAZONE',streetwear:'RAZONE Streetwear',hugmyndir:'Hugmyndir'};
+const ideas=[
+ {id:'indigo',name:'Gallapeysa',caption:'Dökkblá með stuttum rennilás og ljósum saumum'},
+ {id:'denim',name:'Gallajakki',caption:'Blár með dökkbrúnum flauelskraga'},
+ {id:'suede',name:'Rúskinnsjakki',caption:'Brúnn með bogadregnum saumum og tvíátta rennilás'},
+ {id:'espresso',name:'Prjónapeysa',caption:'Dökkbrún með háum kraga og skásettum rennilás'}
+];
+let ideaIndex=0;
+function renderIdeas(){
+ const list=$('.idea-grid');
+ if(list.childElementCount)return;
+ list.innerHTML=ideas.map(({id,name,caption},i)=>
+  '<button class="idea-card" data-a="idea" data-v="'+i+'" aria-haspopup="dialog">'+
+  '<span class="idea-photo '+id+'"><img src="hugmyndir-'+id+'.webp" alt=""></span>'+
+  '<strong>'+name+'</strong><span class="idea-caption">'+caption+'</span></button>'
+ ).join('');
+}
+function openIdea(i){
+ ideaIndex=(i+ideas.length)%ideas.length;
+ const {id,name,caption}=ideas[ideaIndex];
+ if(view!=='idea'){
+  show('idea',name,'<div class="idea-full"><img alt=""></div><div class="idea-controls">'+
+    ib('idea-prev','back','Fyrri hugmynd')+'<span role="status" aria-atomic="true"></span>'+
+    ib('idea-next','next','Næsta hugmynd')+'</div>','idea-view');
+ }
+ $('#panelTitle').textContent=name;
+ $('.idea-full').className='idea-full '+id;
+ const photo=$('.idea-full img');
+ photo.src='hugmyndir-'+id+'.webp';
+ photo.alt=caption+(id==='espresso'?'. Nærmynd af kraganum til hægri.':'');
+ $('.idea-controls span').textContent=(ideaIndex+1)+' af '+ideas.length;
+}
 const types={jacket:'Jakkar',knit:'Prjónapeysur',all:'Allar vörur',hood:'Hettupeysur',tee:'Bolir',pant:'Buxur'};
 const sizes=['XS','S','M','L','XL','XXL'];
 const catalog={
@@ -442,11 +511,14 @@ function matches(f){
  const list=grouped(all.filter(p=>(!f.line||p.line===f.line)&&(f.cat==='all'||p.cat===f.cat)&&(!f.colors.length||f.colors.includes(p.col))));
  if(f.sort!=='default')list.sort((a,b)=>(a.price-b.price)*(f.sort==='asc'?1:-1));return list;
 }
-const categories=()=> (filter.line==='razone'?['all','jacket','knit','pant']:['all','hood','tee','pant']).map(k=>[k,types[k]]);
-const lineTitle=()=>filter.line==='streetwear'?'RAZONE Streetwear':'RAZONE — Ullarjakkar, prjónapeysur og sparibuxur';
+const categories=()=>filter.line==='hugmyndir'?[]:(filter.line==='razone'?['all','jacket','knit','pant']:['all','hood','tee','pant']).map(k=>[k,types[k]]);
+const lineTitle=()=>filter.line==='hugmyndir'?'Hugmyndir — RAZONE':filter.line==='streetwear'?'RAZONE Streetwear':'RAZONE — Ullarjakkar, prjónapeysur og sparibuxur';
 const lineMenu=()=>Object.entries(lineNames).map(([k,v])=>btn('line',v+icon('next'),'line-option',k)).join('');
 function lineNavigation(){
  const street=filter.line==='streetwear';
+ const gallery=filter.line==='hugmyndir';
+ $('.skip').href=gallery?'#hugmyndir':'#vorur';
+ $('.skip').textContent=gallery?'Fara í hugmyndir':'Fara í vörulista';
  document.body.setAttribute('data-line',filter.line);
  document.title=lineTitle();
  $$('#lines a').forEach(el=>{
@@ -459,7 +531,9 @@ function lineNavigation(){
 function changeLine(line){
  if(!Object.hasOwn(lineNames,line))return;
  filter={line,cat:'all',colors:[],sort:'default'};
- lineNavigation();setSlide(0);renderGrid();
+ lineNavigation();
+ if(line==='hugmyndir'){renderIdeas();return}
+ setSlide(0);renderGrid();
 }
 function renderGrid(){
  $('#tabs').innerHTML=categories().map(([k,v])=>'<button data-a="category" data-v="'+k+'" aria-pressed="'+(k===filter.cat)+'">'+(k==='all'?'Allt':v)+'</button>').join('');
@@ -469,6 +543,7 @@ function renderGrid(){
  grid.innerHTML=list.length?list.map(card).join(''):'<div class="empty"><h3>Engar vörur passa við valið</h3>'+btn('clear','Hreinsa síur','btn')+'</div>';
 }
 function go(cat='all',cols=[]){
+ if(filter.line==='hugmyndir'){swapHash('#razone-vorur');changeLine('razone')}
  hide();filter={line:filter.line,cat,colors:cols,sort:'default'};renderGrid();$('#vorur').scrollIntoView({behavior:reduced()?'instant':'smooth'});
 }
 function reduced(){return matchMedia('(prefers-reduced-motion:reduce)').matches}
@@ -647,7 +722,10 @@ function goBack(){
 function action(a,v,b){
  switch(a){
  case 'line':hide();swapHash('#'+v);changeLine(v);window.scrollTo({top:0,behavior:'instant'});break;
- case 'home':hide();swapHash('#'+filter.line);window.scrollTo({top:0,behavior:'instant'});break;
+ case 'home':hide();if(filter.line==='hugmyndir')changeLine('razone');swapHash('#'+filter.line);window.scrollTo({top:0,behavior:'instant'});break;
+ case 'idea':openIdea(+v);break;
+ case 'idea-prev':openIdea(ideaIndex-1);break;
+ case 'idea-next':openIdea(ideaIndex+1);break;
  case 'menu':menu();break;
  case 'dropdown':setDrop($('#drop').hidden);break;
  case 'close':hide();break;
@@ -698,7 +776,8 @@ function action(a,v,b){
  }
 }
 document.addEventListener('click',ev=>{
- const lineLink=ev.target.closest('a[href="#razone"],a[href="#streetwear"]');
+ if(ev.target.closest('.skip')&&filter.line==='hugmyndir'){ev.preventDefault();$('#ideas-title').focus();return}
+ const lineLink=ev.target.closest('a[href="#razone"],a[href="#streetwear"],a[href="#hugmyndir"]');
  if(lineLink&&!ev.metaKey&&!ev.ctrlKey&&location.hash===lineLink.hash){ev.preventDefault();action('line',lineLink.hash.slice(1));return}
  const b=ev.target.closest('[data-a]');
  if(!ev.target.closest('.switch'))setDrop(false);
@@ -721,14 +800,15 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape')setDrop(false);
  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
  const inc=e.key==='ArrowLeft'?-1:1;
+ if(view==='idea'){e.preventDefault();openIdea(ideaIndex+inc);return}
  if(view==='book')book(look+inc);else if(view==='product'){photoNum+=inc;gallery()}else if(!view&&e.target.closest('.hero'))setSlide(slide+inc);
 });
 let finger;
-document.addEventListener('touchstart',e=>{const t=e.touches[0];finger=e.touches.length===1&&[t.clientX,t.clientY,e.target.closest('.hero,.look,#gallery')]},{passive:true});
+document.addEventListener('touchstart',e=>{const t=e.touches[0];finger=e.touches.length===1&&[t.clientX,t.clientY,e.target.closest('.hero,.look,#gallery,.idea-full')]},{passive:true});
 document.addEventListener('touchend',e=>{
  if(!finger||!finger[2])return;
  const t=e.changedTouches[0],dx=finger[0]-t.clientX,dy=finger[1]-t.clientY;
- if(Math.abs(dx)>55&&Math.abs(dy)<Math.abs(dx)*.5){const d=dx>0?1:-1;if(view==='book')book(look+d);else if(view==='product'){photoNum+=d;gallery()}else if(!view)setSlide(slide+d)}
+ if(Math.abs(dx)>55&&Math.abs(dy)<Math.abs(dx)*.5){const d=dx>0?1:-1;if(view==='idea')openIdea(ideaIndex+d);else if(view==='book')book(look+d);else if(view==='product'){photoNum+=d;gallery()}else if(!view)setSlide(slide+d)}
  finger=null
 },{passive:true});
 function loadLink(){
@@ -741,7 +821,7 @@ function loadLink(){
  if(shade)for(const item of all){
   if(item.line==='razone'&&item.col===shade)chosen[item.kind]=item;
  }
- changeLine(hash==='#streetwear'||hash==='#vorur'?'streetwear':'razone');
+ changeLine(hash==='#hugmyndir'?'hugmyndir':hash==='#streetwear'||hash==='#vorur'?'streetwear':'razone');
  if(hash==='#vorur'||hash==='#razone-vorur'||shade)$('#vorur').scrollIntoView();
  else if(hash)window.scrollTo({top:0,behavior:'instant'});
 }
