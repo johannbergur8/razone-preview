@@ -215,43 +215,103 @@ body[data-line="hugmyndir"] main>section:not(.ideas),body:not([data-line="hugmyn
 .ideas{padding:clamp(28px,3.7vw,72px) var(--gutter) clamp(48px,6vw,110px);min-height:calc(88svh - var(--head) - var(--rail))}
 .ideas h1{font-size:clamp(2.25rem,3.8vw,5rem)}
 .ideas p{margin:10px 0 clamp(23px,2.4vw,42px);line-height:1.45;color:var(--muted)}
-.idea-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px var(--gap)}
-.idea-card{grid-column:span 3;text-align:left;align-self:start;cursor:zoom-in}
+.idea-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(26px,3vw,52px) var(--gap)}
+.idea-card{grid-column:span 3;min-width:0;display:flex;flex-direction:column}
 .idea-card.glacier{grid-column:span 4}
-.idea-card strong{display:block;font-size:clamp(1.05rem,1.35vw,1.5rem);font-weight:400;letter-spacing:-.035em;margin:13px 0 5px}
-.idea-caption{display:block;font-size:.94rem;line-height:1.45;color:var(--muted);text-wrap:pretty}
-.idea-photo{display:block;position:relative;aspect-ratio:7/8;background:var(--soft);overflow:hidden}
-.idea-photo img{position:absolute;inset:0;height:100%;object-fit:cover;transition:scale .35s ease}
-.idea-photo.denim img{object-position:56% center}
-.idea-photo.espresso img{width:242%;height:auto;left:-11%;top:-25%}
-/* Each Glacier look has a separate card and zoom view from the same triptych. */
-.glacier-hood{--focus:0%}
-.glacier-zip{--focus:50%}
-.glacier-shirt{--focus:100%}
-.glacier .idea-photo{aspect-ratio:2/3}
-.glacier .idea-photo img,.idea-full.glacier img{height:auto;aspect-ratio:.495;object-fit:cover;object-position:var(--focus) center}
-.glacier .idea-photo img{top:42%;translate:0 -42%}
-@media(hover:hover){.idea-card:hover img{scale:1.035}}
-dialog.idea-view{margin:auto;width:min(94%,570px,max(320px,68dvh));height:fit-content;max-height:94dvh}
-dialog.idea-view:has(.espresso){width:min(94%,1090px,max(400px,calc(141dvh - 246px)))}
-.idea-view .panel-top h2{font-size:clamp(1.2rem,2vw,1.55rem)}
-.idea-full{overflow:hidden;min-height:0;background:var(--soft);touch-action:pan-y pinch-zoom}
-.idea-full img{max-height:calc(94dvh - 164px);object-fit:contain}
-.idea-full.indigo img{width:103%;margin-left:-1.7%}
-.idea-full.suede img{width:106%;margin-left:-2%}
-.idea-view:has(.idea-full.glacier){--portrait:min(506px,calc(46.5dvh - 76px));width:min(94%,max(300px,var(--portrait)))}
-.idea-full.glacier img{width:min(100%,var(--portrait));max-height:none;margin:auto}
-.idea-controls{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 14px;font-size:.94rem}
+.idea-open{display:block;text-align:left;width:100%;cursor:zoom-in}
+.idea-open strong{display:block;font-size:1.07rem;letter-spacing:-.025em;margin-top:14px;line-height:1.28;text-wrap:balance}
+.idea-photo,.idea-full{display:grid;position:relative;place-items:center;overflow:hidden;background:var(--soft);isolation:isolate}
+.idea-photo{aspect-ratio:4/5}
+.idea-photo img,.idea-full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+[data-mode="0"]>.idea-photo img,.idea-full[data-mode="0"] img{object-fit:contain;inset:5% 9%;width:82%;height:90%;mix-blend-mode:multiply;filter:brightness(1.055)}
+.idea-open:hover .quick,.idea-open:focus-visible .quick{opacity:1;transform:none}
+.idea-card .idea-options{margin-top:auto}
+.idea-card .tones{margin-top:4px}
+.idea-modes{display:flex;align-items:center;gap:clamp(12px,1.25vw,22px);flex-wrap:wrap;font-size:.89rem}
+.idea-modes button{display:grid;position:relative;color:var(--muted);min-height:40px;align-items:center}
+.idea-modes button[aria-pressed=true]{color:var(--ink)}
+.idea-modes button:after{content:'';position:absolute;inset:auto 0 4px;height:1px}
+.idea-modes button[aria-pressed=true]:after{background:currentColor}
+@media(hover:hover){.idea-modes button:hover{color:var(--ink)}.idea-modes button:hover:after{background:var(--line)}.idea-modes button[aria-pressed=true]:hover:after{background:var(--ink)}}
+dialog.idea-view{width:min(94%,920px);height:fit-content;max-height:94dvh;margin:auto;animation:none}
+.idea-view .panel-top{padding:7px var(--pad)}
+.idea-view .panel-top h2{font-size:clamp(1.12rem,2vw,1.5rem)}
+.idea-layout{display:grid;grid-template-columns:1.12fr 1fr;flex:none}
+.idea-full{height:clamp(410px,calc(94dvh - 60px),665px);touch-action:pan-y pinch-zoom}
+.idea-full[data-mode="1"] img{object-fit:contain;background:var(--soft)}
+.idea-detail{padding:clamp(22px,3.6vw,56px);align-self:center}
+.idea-caption{line-height:1.5;text-wrap:pretty;color:var(--muted)}
+.idea-detail .idea-options{margin:28px 0}
+.idea-detail .tones{margin-left:-4px}
+.idea-detail .tones button{width:44px;height:44px}
+.idea-detail .tones .dot{width:28px;height:28px}
+.idea-detail .tone-name{flex-basis:auto;font-size:1rem;color:var(--ink)}
+.idea-detail .idea-modes{gap:15px;margin-top:20px;font-size:.92rem}
+.idea-detail .idea-modes button{padding-bottom:10px;gap:9px}
+.idea-modes img{width:88px;aspect-ratio:4/5;object-fit:cover;background:var(--soft)}
+.idea-modes [data-v="0"] img{object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.05)}
+.idea-detail .idea-modes button[aria-pressed=true]:after{height:2px}
+.idea-note{font-size:.87rem;color:var(--muted);line-height:1.45}
+.idea-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:8px;margin-top:24px;font-size:.92rem}
 .idea-controls .tool{width:44px}
 @media(max-width:900px){
  .idea-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .idea-card,.idea-card.glacier{grid-column:auto}
- .idea-card:has(.espresso):last-child:nth-child(odd){grid-column:1/-1}
- .idea-card:last-child:nth-child(odd) .idea-photo.espresso{aspect-ratio:3/2}
- .idea-card:last-child:nth-child(odd) .idea-photo.espresso img{width:100%;inset:0}
- .idea-card:has(.glacier-shirt) + .idea-card .idea-photo.indigo{aspect-ratio:2/3}
- .idea-caption{font-size:.89rem}
- .idea-card strong{margin:10px 0 3px}
+ .idea-card:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - var(--gap))/2);justify-self:center}
+}
+@media(max-width:700px){
+ .idea-open strong{font-size:.95rem;margin-top:11px}
+ .idea-card .tones button{width:36px;height:38px}
+ .idea-card .tones{margin:2px 0 0 -6px}
+ .idea-card .tone-name{margin-left:7px}
+ .idea-card .idea-modes{font-size:.81rem;gap:14px}
+ dialog.idea-view{width:100%;max-height:100dvh}
+ .idea-view .panel-top{padding-block:4px}
+ .idea-layout{display:block}
+ .idea-full{height:clamp(215px,calc(100dvh - 366px - env(safe-area-inset-bottom,0px)),min(130vw,545px))}
+ .idea-detail{display:flex;flex-direction:column;padding:12px var(--pad) max(env(safe-area-inset-bottom),8px)}
+ .idea-detail .idea-choice{order:-1}
+ .idea-detail .idea-options{margin:0 0 12px}
+ .idea-detail .idea-modes{margin-top:7px;font-size:.86rem;gap:20px}
+ .idea-detail .idea-modes button{display:flex;gap:8px;padding:0 0 9px;align-items:center}
+ .idea-modes img{width:40px}
+ .idea-caption{font-size:.94rem}
+ .idea-note{font-size:.81rem;margin-top:7px}
+ .idea-controls{margin-top:14px;padding-top:2px}
+}
+@media(max-width:365px){
+ .idea-open strong{font-size:.9rem}
+ .idea-card .idea-modes{gap:10px;font-size:.76rem}
+ .idea-detail .idea-modes{gap:14px}
+}
+.idea-source{color:var(--ink);text-underline-offset:3px;text-decoration:underline;white-space:nowrap}
+.idea-note{display:flex;gap:3px 10px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:365px),(max-width:700px) and (max-height:680px){
+ .idea-detail{padding:7px 15px max(env(safe-area-inset-bottom),5px)}
+ .idea-note{font-size:.76rem}
+ .idea-caption{font-size:.88rem;line-height:1.35}
+ .idea-detail .idea-modes{margin-top:2px}
+ .idea-controls{margin-top:8px}
+ .idea-full{height:clamp(200px,calc(100dvh - 330px - env(safe-area-inset-bottom,0px)),125vw)}
+}
+@media(min-width:560px) and (max-height:595px){
+ dialog.idea-view{width:min(100%,820px);max-height:100dvh;--pad:16px}
+ .idea-view .panel-top{padding-block:1px}
+ .idea-layout{display:grid;grid-template-columns:.95fr 1fr}
+ .idea-full{height:calc(100dvh - 48px);max-height:540px}
+ .idea-detail{display:block;padding:9px 16px;align-self:center}
+ .idea-detail .idea-options{margin:8px 0}
+ .idea-detail .idea-modes{margin-top:3px;font-size:.87rem}
+ .idea-detail .idea-modes button{display:flex;gap:7px;min-height:41px;padding:0 0 7px}
+ .idea-detail .idea-modes img{width:36px}
+ .idea-caption{font-size:.9rem;line-height:1.35}
+ .idea-note{font-size:.77rem;margin-top:2px}
+ .idea-controls{margin-top:10px;padding-top:1px}
+}
+@media(min-width:560px) and (max-height:375px){
+ .idea-detail .idea-modes img{display:none}
+ .idea-detail .idea-options{margin:2px 0 5px}
+ .idea-controls{margin-top:5px}
 }
 </style>
 
@@ -299,7 +359,7 @@ dialog.idea-view:has(.espresso){width:min(94%,1090px,max(400px,calc(141dvh - 246
 <main>
 <section class="ideas" aria-labelledby="ideas-title">
 <h1 id="ideas-title" tabindex="-1">Hugmyndir</h1>
-<p>Þessar flíkur eru enn í mótun og eru ekki til sölu.</p>
+<p>Flíkurnar eru í mótun og eru ekki til sölu. Veldu lit til að skoða sniðið.</p>
 <div class="idea-grid"></div>
 </section>
 <section class="knit-intro" aria-label="RAZONE">
@@ -367,38 +427,75 @@ const topics=[
 ];
 const colors={black:['Svartur','#222120'],charcoal:['Dökkgrár','#565759'],brown:['Dökkbrúnn','#4a3026'],navy:['Dökkblár','#1d263d'],sand:['Sandlitur','#d8b998'],olive:['Ólífugrænn','#565c3d'],cream:['Kremhvítur','#eee0ca'],mint:['Mintugrænn','#a3e2d4'],pink:['Ljósbleikur','#f2b7c5']};
 const lineNames={razone:'RAZONE',streetwear:'RAZONE Streetwear',hugmyndir:'Hugmyndir'};
+const ice=['Ísblár','#c9e0e8'],carbon=['Kolgrár','#383737'],oat=['Kremhvítur','#eee5d9'],ink=['Svartur','#1f1e21'];
 const ideas=[
- {id:'glacier-hood',group:'glacier',name:'Hettupeysa',caption:'Ísblá með slitnum köntum, silfurlituðu R-merki og hnoðum á vasanum'},
- {id:'glacier-zip',group:'glacier',name:'Rennd hettupeysa',caption:'Ísblá með tvíátta rennilás og köflóttu fóðri í hettunni'},
- {id:'glacier-shirt',group:'glacier',name:'Skyrta með tvöföldum ermum',caption:'Ísblá með tveimur brjóstvösum og litlu R-merki á vinstri vasa'},
- {id:'indigo',name:'Gallapeysa',caption:'Dökkblá með stuttum rennilás og ljósum saumum'},
- {id:'denim',name:'Gallajakki',caption:'Blár með dökkbrúnum flauelskraga'},
- {id:'suede',name:'Rúskinnsjakki',caption:'Brúnn með bogadregnum saumum og tvíátta rennilás'},
- {id:'espresso',name:'Prjónapeysa',caption:'Dökkbrún með háum kraga og skásettum rennilás'}
+ {id:'glacier-hood',group:'glacier',name:'Hettupeysa',caption:'Slitnir kantar, silfurlitað R-merki og fjórir hnoðnaglar á vasanum.',colors:[ice,carbon,oat]},
+ {id:'glacier-zip',group:'glacier',name:'Rennd hettupeysa',caption:'Tvíátta rennilás og köflótt fóður í hettunni. Örlítið slit á stroffum og vösum.',colors:[ice,['Ljósgrár','#cac7c6'],['Dökkblár','#202a42']]},
+ {id:'glacier-shirt',group:'glacier',name:'Skyrta með tvöföldum ermum',caption:'Víðar stuttermar yfir síðum ermum. Tveir brjóstvasar með litlu R-merki á þeim vinstri.',colors:[ice,oat,ink]},
+ {id:'indigo',name:'Gallapeysa',caption:'Stuttur rennilás í kraganum og ljósir tvöfaldir saumar við brjóst og vasa.',colors:[['Indígóblár','#1b2031'],['Gallablár','#53697f'],carbon]},
+ {id:'denim',name:'Gallajakki',caption:'Dökkbrúnn flauelskragi, málmhnappar og tveir stórir vasar að framan.',colors:[['Gallablár','#465968'],['Svartgrár','#343333'],['Sandlitur','#baa48b']]},
+ {id:'suede',name:'Rúskinnsjakki',caption:'Bogadreginn saumur yfir bringuna, skávasar og tvíátta rennilás.',colors:[['Brúnn','#795943'],['Dökkbrúnn','#422e24'],ink]},
+ {id:'espresso',name:'Prjónapeysa',caption:'Hár kragi með ljósari innri brún og skásettur rennilás sem liggur í mjúkum boga.',colors:[['Dökkbrúnn','#342219'],carbon,['Grábrúnn','#af9d8e']]}
 ];
+const ideaStates=ideas.map(()=>({color:0,mode:0}));
+const ideaModes=['Flíkin','Á fyrirsætu'];
 let ideaIndex=0;
+const ideaSrc=(i,mode)=>'idea-'+ideas[i].id+'-'+ideaStates[i].color+'-'+mode+'.webp';
+function ideaOptions(i,detail=false){
+ const idea=ideas[i];
+ return '<div class="idea-options" data-idea="'+i+'"><div class="tones" role="group" aria-label="Litur · '+idea.name+'">'+
+  idea.colors.map(([label,color],k)=>'<button data-a="idea-color" data-v="'+k+'" title="'+label+'" aria-label="'+label+'"><i class="dot" style="--color:'+color+'"></i></button>').join('')+
+  '<span class="tone-name" aria-live="polite"></span></div><div class="idea-modes" role="group" aria-label="Myndir · '+idea.name+'">'+
+  ideaModes.map((label,m)=>'<button data-a="idea-mode" data-v="'+m+'">'+(detail?'<img alt="">':'')+label+'</button>').join('')+'</div></div>';
+}
+function paintIdea(i,root){
+ const {name,colors}=ideas[i], {color,mode}=ideaStates[i], tone=colors[color][0];
+ const frame=root.querySelector('.idea-open,.idea-full'), image=frame.querySelector('img');
+ frame.dataset.mode=mode;
+ image.src=ideaSrc(i,mode);
+ image.alt=name+' · '+tone+' · '+ideaModes[mode];
+ if(frame.matches('button'))frame.setAttribute('aria-label','Skoða · '+image.alt);
+ root.querySelector('.tone-name').textContent=tone;
+ root.querySelectorAll('[data-a="idea-color"]').forEach((b,k)=>b.setAttribute('aria-pressed',color===k));
+ root.querySelectorAll('[data-a="idea-mode"]').forEach((b,m)=>{
+  b.setAttribute('aria-pressed',mode===m);
+  const thumb=b.querySelector('img');
+  if(thumb)thumb.src=ideaSrc(i,m);
+ });
+}
+function setIdeaOption(b,key,v){
+ const i=+b.closest('[data-idea]').dataset.idea;
+ ideaStates[i][key]=v;
+ paintIdea(i,$('.idea-grid').children[i]);
+ if(view==='idea')paintIdea(i,panel);
+}
 function renderIdeas(){
  const list=$('.idea-grid');
  if(list.childElementCount)return;
- list.innerHTML=ideas.map(({id,group='',name,caption},i)=>
-  '<button class="idea-card '+group+'" data-a="idea" data-v="'+i+'" aria-haspopup="dialog">'+
-  '<span class="idea-photo '+id+'"><img src="hugmyndir-'+(group||id)+'.webp" alt=""></span>'+
-  '<strong>'+name+'</strong><span class="idea-caption">'+caption+'</span></button>'
+ list.innerHTML=ideas.map(({id,group='',name},i)=>
+  '<article class="idea-card '+group+'" aria-label="'+name+'">'+
+  '<button class="idea-open" data-a="idea" data-v="'+i+'" aria-haspopup="dialog">'+
+  '<span class="idea-photo '+id+'"><img alt=""><span class="quick">'+icon('plus')+'</span></span>'+
+  '<strong>'+name+'</strong></button>'+ideaOptions(i)+'</article>'
  ).join('');
+ ideas.forEach((_,i)=>paintIdea(i,list.children[i]));
 }
 function openIdea(i){
  ideaIndex=(i+ideas.length)%ideas.length;
- const {id,group='',name,caption}=ideas[ideaIndex];
+ const {id,group,name,caption}=ideas[ideaIndex];
  if(view!=='idea'){
-  show('idea',name,'<div class="idea-full"><img alt=""></div><div class="idea-controls">'+
-    ib('idea-prev','back','Fyrri hugmynd')+'<span role="status" aria-atomic="true"></span>'+
-    ib('idea-next','next','Næsta hugmynd')+'</div>','idea-view');
+  show('idea',name,'<div class="idea-layout"><div class="idea-full"><img alt=""></div>'+
+   '<div class="idea-detail"><p class="idea-caption"></p><div class="idea-choice"></div>'+
+   '<p class="idea-note"><span>Hugmynd · Ekki til sölu</span><a class="idea-source" target="_blank" rel="noopener">Sjá frummynd</a></p><div class="idea-controls">'+
+   ib('idea-prev','back','Fyrri hugmynd')+'<span role="status" aria-atomic="true"></span>'+
+   ib('idea-next','next','Næsta hugmynd')+'</div></div></div>','idea-view');
  }
  $('#panelTitle').textContent=name;
- $('.idea-full').className='idea-full '+id+' '+group;
- const photo=$('.idea-full img');
- photo.src='hugmyndir-'+(group||id)+'.webp';
- photo.alt=caption+(id==='espresso'?'. Nærmynd af kraganum til hægri.':'');
+ $('.idea-full').className='idea-full '+id;
+ $('.idea-caption').textContent=caption;
+ $('.idea-source').href='hugmyndir-'+(group||id)+'.webp';
+ $('.idea-choice').innerHTML=ideaOptions(ideaIndex,true);
+ paintIdea(ideaIndex,panel);
  $('.idea-controls span').textContent=(ideaIndex+1)+' af '+ideas.length;
 }
 const types={jacket:'Jakkar',knit:'Prjónapeysur',all:'Allar vörur',hood:'Hettupeysur',tee:'Bolir',pant:'Buxur'};
@@ -742,6 +839,8 @@ function action(a,v,b){
  case 'line':hide();swapHash('#'+v);changeLine(v);window.scrollTo({top:0,behavior:'instant'});break;
  case 'home':hide();if(filter.line==='hugmyndir')changeLine('razone');swapHash('#'+filter.line);window.scrollTo({top:0,behavior:'instant'});break;
  case 'idea':openIdea(+v);break;
+ case 'idea-color':setIdeaOption(b,'color',+v);break;
+ case 'idea-mode':setIdeaOption(b,'mode',+v);break;
  case 'idea-prev':openIdea(ideaIndex-1);break;
  case 'idea-next':openIdea(ideaIndex+1);break;
  case 'menu':menu();break;
