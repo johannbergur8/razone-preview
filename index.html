@@ -215,14 +215,22 @@ body[data-line="hugmyndir"] main>section:not(.ideas),body:not([data-line="hugmyn
 .ideas{padding:clamp(28px,3.7vw,72px) var(--gutter) clamp(48px,6vw,110px);min-height:calc(88svh - var(--head) - var(--rail))}
 .ideas h1{font-size:clamp(2.25rem,3.8vw,5rem)}
 .ideas p{margin:10px 0 clamp(23px,2.4vw,42px);line-height:1.45;color:var(--muted)}
-.idea-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px var(--gap)}
-.idea-card{text-align:left;align-self:start;cursor:zoom-in}
+.idea-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px var(--gap)}
+.idea-card{grid-column:span 3;text-align:left;align-self:start;cursor:zoom-in}
+.idea-card.glacier{grid-column:span 4}
 .idea-card strong{display:block;font-size:clamp(1.05rem,1.35vw,1.5rem);font-weight:400;letter-spacing:-.035em;margin:13px 0 5px}
 .idea-caption{display:block;font-size:.94rem;line-height:1.45;color:var(--muted);text-wrap:pretty}
 .idea-photo{display:block;position:relative;aspect-ratio:7/8;background:var(--soft);overflow:hidden}
 .idea-photo img{position:absolute;inset:0;height:100%;object-fit:cover;transition:scale .35s ease}
 .idea-photo.denim img{object-position:56% center}
 .idea-photo.espresso img{width:242%;height:auto;left:-11%;top:-25%}
+/* Each Glacier look has a separate card and zoom view from the same triptych. */
+.glacier-hood{--focus:0%}
+.glacier-zip{--focus:50%}
+.glacier-shirt{--focus:100%}
+.glacier .idea-photo{aspect-ratio:2/3}
+.glacier .idea-photo img,.idea-full.glacier img{height:auto;aspect-ratio:.495;object-fit:cover;object-position:var(--focus) center}
+.glacier .idea-photo img{top:42%;translate:0 -42%}
 @media(hover:hover){.idea-card:hover img{scale:1.035}}
 dialog.idea-view{margin:auto;width:min(94%,570px,max(320px,68dvh));height:fit-content;max-height:94dvh}
 dialog.idea-view:has(.espresso){width:min(94%,1090px,max(400px,calc(141dvh - 246px)))}
@@ -231,10 +239,17 @@ dialog.idea-view:has(.espresso){width:min(94%,1090px,max(400px,calc(141dvh - 246
 .idea-full img{max-height:calc(94dvh - 164px);object-fit:contain}
 .idea-full.indigo img{width:103%;margin-left:-1.7%}
 .idea-full.suede img{width:106%;margin-left:-2%}
+.idea-view:has(.idea-full.glacier){--portrait:min(506px,calc(46.5dvh - 76px));width:min(94%,max(300px,var(--portrait)))}
+.idea-full.glacier img{width:min(100%,var(--portrait));max-height:none;margin:auto}
 .idea-controls{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 14px;font-size:.94rem}
 .idea-controls .tool{width:44px}
 @media(max-width:900px){
  .idea-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .idea-card,.idea-card.glacier{grid-column:auto}
+ .idea-card:has(.espresso):last-child:nth-child(odd){grid-column:1/-1}
+ .idea-card:last-child:nth-child(odd) .idea-photo.espresso{aspect-ratio:3/2}
+ .idea-card:last-child:nth-child(odd) .idea-photo.espresso img{width:100%;inset:0}
+ .idea-card:has(.glacier-shirt) + .idea-card .idea-photo.indigo{aspect-ratio:2/3}
  .idea-caption{font-size:.89rem}
  .idea-card strong{margin:10px 0 3px}
 }
@@ -353,6 +368,9 @@ const topics=[
 const colors={black:['Svartur','#222120'],charcoal:['Dökkgrár','#565759'],brown:['Dökkbrúnn','#4a3026'],navy:['Dökkblár','#1d263d'],sand:['Sandlitur','#d8b998'],olive:['Ólífugrænn','#565c3d'],cream:['Kremhvítur','#eee0ca'],mint:['Mintugrænn','#a3e2d4'],pink:['Ljósbleikur','#f2b7c5']};
 const lineNames={razone:'RAZONE',streetwear:'RAZONE Streetwear',hugmyndir:'Hugmyndir'};
 const ideas=[
+ {id:'glacier-hood',group:'glacier',name:'Hettupeysa',caption:'Ísblá með slitnum köntum, silfurlituðu R-merki og hnoðum á vasanum'},
+ {id:'glacier-zip',group:'glacier',name:'Rennd hettupeysa',caption:'Ísblá með tvíátta rennilás og köflóttu fóðri í hettunni'},
+ {id:'glacier-shirt',group:'glacier',name:'Skyrta með tvöföldum ermum',caption:'Ísblá með tveimur brjóstvösum og litlu R-merki á vinstri vasa'},
  {id:'indigo',name:'Gallapeysa',caption:'Dökkblá með stuttum rennilás og ljósum saumum'},
  {id:'denim',name:'Gallajakki',caption:'Blár með dökkbrúnum flauelskraga'},
  {id:'suede',name:'Rúskinnsjakki',caption:'Brúnn með bogadregnum saumum og tvíátta rennilás'},
@@ -362,24 +380,24 @@ let ideaIndex=0;
 function renderIdeas(){
  const list=$('.idea-grid');
  if(list.childElementCount)return;
- list.innerHTML=ideas.map(({id,name,caption},i)=>
-  '<button class="idea-card" data-a="idea" data-v="'+i+'" aria-haspopup="dialog">'+
-  '<span class="idea-photo '+id+'"><img src="hugmyndir-'+id+'.webp" alt=""></span>'+
+ list.innerHTML=ideas.map(({id,group='',name,caption},i)=>
+  '<button class="idea-card '+group+'" data-a="idea" data-v="'+i+'" aria-haspopup="dialog">'+
+  '<span class="idea-photo '+id+'"><img src="hugmyndir-'+(group||id)+'.webp" alt=""></span>'+
   '<strong>'+name+'</strong><span class="idea-caption">'+caption+'</span></button>'
  ).join('');
 }
 function openIdea(i){
  ideaIndex=(i+ideas.length)%ideas.length;
- const {id,name,caption}=ideas[ideaIndex];
+ const {id,group='',name,caption}=ideas[ideaIndex];
  if(view!=='idea'){
   show('idea',name,'<div class="idea-full"><img alt=""></div><div class="idea-controls">'+
     ib('idea-prev','back','Fyrri hugmynd')+'<span role="status" aria-atomic="true"></span>'+
     ib('idea-next','next','Næsta hugmynd')+'</div>','idea-view');
  }
  $('#panelTitle').textContent=name;
- $('.idea-full').className='idea-full '+id;
+ $('.idea-full').className='idea-full '+id+' '+group;
  const photo=$('.idea-full img');
- photo.src='hugmyndir-'+id+'.webp';
+ photo.src='hugmyndir-'+(group||id)+'.webp';
  photo.alt=caption+(id==='espresso'?'. Nærmynd af kraganum til hægri.':'');
  $('.idea-controls span').textContent=(ideaIndex+1)+' af '+ideas.length;
 }
