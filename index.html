@@ -10,14 +10,14 @@
 <meta property="og:title" content="RAZONE og RAZONE Streetwear">
 <meta property="og:description" content="Ullarjakkar, prjónapeysur, sparibuxur, hettupeysur, víðar buxur og bolir. Forskoðun með prufukörfu.">
 <meta property="og:locale" content="is_IS">
-<meta property="og:image" content="https://johannbergur8.github.io/razone-preview/prjon-hero.webp">
+<meta property="og:image" content="https://johannbergur8.github.io/razone-preview/prjon-hero.webp?r=2">
 <meta property="og:image:alt" content="Dökkbrún RAZONE-prjónapeysa">
 <meta name="twitter:card" content="summary_large_image">
 <title>RAZONE — Ullarjakkar, prjónapeysur og sparibuxur</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="DMSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" as="image" href="prjon-hero.webp">
+<link rel="preload" as="image" href="prjon-hero.webp?r=2">
 <style>@font-face{font-family:DM;src:url(DMSans_400Regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:DM;src:url(DMSans_700Bold.ttf);font-weight:700;font-display:swap}
 :root{--paper:#fffefa;--paper:#fff;--ink:#1c1a18;--soft:#f5f4f1;--line:#dfdcd7;--muted:#686560;--gutter:4.15vw;--inset:6.1vw;--head:76px;--gap:clamp(14px,1.55vw,32px);--block:clamp(42px,4vw,80px);font:100% DM,Arial,sans-serif;color:var(--ink);background:var(--paper);scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
@@ -191,8 +191,8 @@ body[data-line="razone"] .catalog{padding-bottom:clamp(30px,5vw,85px)}
 .detail:is([data-key*="-ice-"],[data-key*="-pink-"]) .detail-photo{grid-template-rows:minmax(0,1fr);padding:10px 0 54px}
 .detail-photo .crop.flat,.detail-photo .crop.flat img{height:100%;object-fit:contain}
 .detail:is([data-key*="-ice-"],[data-key*="-pink-"]) .onfigure{height:calc(100% - 54px)}
-.detail .detail-photo .onfigure[src="duo-ice-blush.webp"]{height:calc(100% - 88px)}
-.detail-photo .onfigure[src="duo-ice-blush.webp"]+.onmodel{top:auto;bottom:57px;background:transparent;color:var(--muted);line-height:18px;padding:6px 0;max-width:96%}
+.detail .detail-photo .onfigure[src="duo-ice-blush.webp?r=2"]{height:calc(100% - 88px)}
+.detail-photo .onfigure[src="duo-ice-blush.webp?r=2"]+.onmodel{top:auto;bottom:57px;background:transparent;color:var(--muted);line-height:18px;padding:6px 0;max-width:96%}
 .tile .wear.ice-model{object-position:50% 18%}
 .trio.ice button img{object-fit:cover;object-position:50% 30%;aspect-ratio:3/5}
 body[data-line="streetwear"] #grid .tones button{width:min(16.66%,32px)}
@@ -232,7 +232,6 @@ body[data-line="hugmyndir"] main>section:not(.ideas),body:not([data-line="hugmyn
 .ideas p{margin:10px 0 clamp(23px,2.4vw,42px);line-height:1.45;color:var(--muted)}
 .idea-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(26px,3vw,52px) var(--gap)}
 .idea-card{grid-column:span 3;min-width:0;display:flex;flex-direction:column}
-.idea-card.glacier{grid-column:span 4}
 .idea-open{display:block;text-align:left;width:100%;cursor:zoom-in}
 .idea-open strong{display:block;font-size:1.07rem;letter-spacing:-.025em;margin-top:14px;line-height:1.28;text-wrap:balance}
 .idea-photo,.idea-full{display:grid;position:relative;place-items:center;overflow:hidden;background:var(--soft);isolation:isolate}
@@ -271,7 +270,7 @@ dialog.idea-view{width:min(94%,920px);height:fit-content;max-height:94dvh;margin
 .idea-controls .tool{width:44px}
 @media(max-width:900px){
  .idea-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .idea-card,.idea-card.glacier{grid-column:auto}
+ .idea-card{grid-column:auto}
  .idea-card:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - var(--gap))/2);justify-self:center}
 }
 @media(max-width:700px){
@@ -378,7 +377,7 @@ dialog.idea-view{width:min(94%,920px);height:fit-content;max-height:94dvh;margin
 <div class="idea-grid"></div>
 </section>
 <section class="knit-intro" aria-label="RAZONE">
-<img src="prjon-hero.webp" alt="Dökkbrún rennd RAZONE-prjónapeysa með litlu útsaumuðu R-i" fetchpriority="high">
+<img src="prjon-hero.webp?r=2" alt="Dökkbrún rennd RAZONE-prjónapeysa með litlu útsaumuðu R-i" fetchpriority="high">
 <div class="headline">
 <span class="eyebrow">RAZONE &nbsp; / &nbsp; NÝJAR VÖRUR</span>
 <h1>Peysur, jakkar<br>og sparibuxur</h1>
@@ -388,8 +387,8 @@ dialog.idea-view{width:min(94%,920px);height:fit-content;max-height:94dvh;margin
 <section class="hero" aria-label="RAZONE Streetwear" aria-roledescription="Myndasýning">
 <div class="hero-photo">
 <picture><source media="(max-width:700px)" srcset="simi.webp"><img src="herferd.webp" alt="Svört og dökkbrún hettupeysa með hvítu tvöföldu R-i í síðdegissól" class="current" fetchpriority="auto"></picture>
-<picture><source media="(max-width:700px)" srcset="duo-ice-blush.webp"><img src="sea-ice-blush.webp" alt="Ísblátt og ljósbleikt hettusett" fetchpriority="low"></picture>
-<picture><source media="(max-width:700px)" srcset="polo-and-cream.webp"><img src="vollur.webp" alt="Dökkbrúnir kragabolir með ljósum köntum á íþróttavelli" fetchpriority="low"></picture>
+<picture><source media="(max-width:700px)" srcset="duo-ice-blush.webp?r=2"><img src="sea-ice-blush.webp?r=2" alt="Ísblátt og ljósbleikt hettusett" fetchpriority="low"></picture>
+<picture><source media="(max-width:700px)" srcset="polo-and-cream.webp?r=2"><img src="vollur.webp" alt="Dökkbrúnir kragabolir með ljósum köntum á íþróttavelli" fetchpriority="low"></picture>
 </div>
 <div class="headline" aria-live="polite" aria-atomic="true"><span id="overline" class="eyebrow">RAZONE &nbsp; / &nbsp; DROP 01</span>
 <h1 id="streetTitle">Streetwear</h1><button class="btn light" data-a="hero" id="heroAction">Skoða línuna</button></div>
@@ -433,7 +432,7 @@ const panel=$('#panel'), grid=$('#grid');
 const icon=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 const money=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' kr.';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const studio=i=>i===1?'duo-ice-blush.webp':i===5?'polo-and-cream.webp':'studio-00'+i+'.jpg';
+const studio=i=>i===1?'duo-ice-blush.webp?r=2':i===5?'polo-and-cream.webp?r=2':'studio-00'+i+'.jpg';
 
 const topics=[
  ['RAZONE &nbsp; / &nbsp; DROP 01','Streetwear','Skoða línuna'],
@@ -444,6 +443,7 @@ const colors={ice:['Ísblár','#d1eaf0'],black:['Svartur','#222120'],charcoal:['
 const lineNames={razone:'RAZONE',streetwear:'RAZONE Streetwear',hugmyndir:'Hugmyndir'};
 const ice=colors.ice,carbon=['Kolgrár','#383737'],oat=['Kremhvítur','#eee5d9'],ink=['Svartur','#1f1e21'];
 const ideas=[
+ {id:'peacoat',name:'Cropped Peacoat',caption:'Stuttur, tvíhnepptur ullarfrakki sem nær niður á mjaðmir. Breiður kragi, fjórar tölur og lítið R neðst á vinstri ermi.',colors:[colors.navy,colors.brown,colors.black]},
  {id:'glacier-hood',group:'glacier',name:'Hettupeysa',caption:'Slitnir kantar, silfurlitað R-merki og fjórir hnoðnaglar á vasanum.',colors:[ice,carbon,oat]},
  {id:'glacier-zip',group:'glacier',name:'Rennd hettupeysa',caption:'Tvíátta rennilás og köflótt fóður í hettunni. Örlítið slit á stroffum og vösum.',colors:[ice,['Ljósgrár','#cac7c6'],['Dökkblár','#202a42']]},
  {id:'glacier-shirt',group:'glacier',name:'Skyrta með tvöföldum ermum',caption:'Víðar stuttermar yfir síðum ermum. Tveir brjóstvasar með litlu R-merki á þeim vinstri.',colors:[ice,oat,ink]},
@@ -458,7 +458,7 @@ let ideaIndex=0;
 function ideaSrc(i,mode){
  const {id,colors}=ideas[i], {color}=ideaStates[i];
  const variant=colors[color]===ice?'ice':color;
- return 'idea-'+id+'-'+variant+'-'+mode+'.webp';
+ return 'idea-'+id+'-'+variant+'-'+mode+'.webp?r=2';
 }
 function ideaOptions(i,detail=false){
  const idea=ideas[i];
@@ -511,8 +511,9 @@ function openIdea(i){
  }
  $('#panelTitle').textContent=name;
  $('.idea-full').className='idea-full '+id;
+ swapHash('#hugmyndir/'+id);
  $('.idea-caption').textContent=caption;
- $('.idea-source').href='hugmyndir-'+(group==='glacier'?'glacier-ice':group||id)+'.webp';
+ $('.idea-source').href='hugmyndir-'+(group==='glacier'?'glacier-ice':group||id)+'.webp?r=2';
  $('.idea-choice').innerHTML=ideaOptions(ideaIndex,true);
  paintIdea(ideaIndex,panel);
  $('.idea-controls span').textContent=(ideaIndex+1)+' af '+ideas.length;
@@ -591,9 +592,9 @@ function fromKey(key){
 const variantAsset=p=>p.kind==='tee'?p.key:p.id;
 const flatWidths={zip:86,hood:85,pant:67,tee:88,polo:88};
 function picture(p){
- if(p.col==='ice'||p.col==='pink')return '<span class="crop '+p.kind+' flat '+p.col+'" style="width:'+flatWidths[p.kind]+'%"><img src="'+variantAsset(p)+'-front.webp" alt="'+p.name+' · '+p.shade+' · '+marks[p.mark]+'"></span>';
+ if(p.col==='ice'||p.col==='pink')return '<span class="crop '+p.kind+' flat '+p.col+'" style="width:'+flatWidths[p.kind]+'%"><img src="'+variantAsset(p)+'-front.webp?r=2" alt="'+p.name+' · '+p.shade+' · '+marks[p.mark]+'"></span>';
  const [name,w,h,x,y,bw,bh,sz]=images[p.id],pos=p.kind==='tee'&&p.mark===2?816:x;
- return '<span class="crop '+p.kind+'" style="width:'+sz+'%;aspect-ratio:'+bw+'/'+bh+'"><img src="'+name+'.webp" alt="'+p.name+' · '+p.shade+' · '+marks[p.mark]+'" style="width:'+(w/bw*100)+'%;left:'+(-pos/bw*100)+'%;top:'+(-y/bh*100)+'%"></span>';
+ return '<span class="crop '+p.kind+'" style="width:'+sz+'%;aspect-ratio:'+bw+'/'+bh+'"><img src="'+name+'.webp?r=2" alt="'+p.name+' · '+p.shade+' · '+marks[p.mark]+'" style="width:'+(w/bw*100)+'%;left:'+(-pos/bw*100)+'%;top:'+(-y/bh*100)+'%"></span>';
 }
 function read(key){
  try{const r=JSON.parse(localStorage.getItem('razone.'+key));return Array.isArray(r)?r:[]}catch{return []}
@@ -625,7 +626,7 @@ function toast(text){
  const box=$('#notice');box.textContent=text;box.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>box.classList.remove('on'),1700)
 }
 const creamLook='kremsett.webp';
-const modelSrc=p=>p.col==='mint'&&p.kind!=='tee'?'duo-blush.webp':p.col==='ice'?variantAsset(p)+'.webp':p.id==='pant-cream'?creamLook:(p.line==='razone'||p.kind==='zip')?''+p.id+'.webp':studio(p.photo);
+const modelSrc=p=>p.col==='mint'&&p.kind!=='tee'?'duo-blush.webp':p.col==='ice'?variantAsset(p)+'.webp':p.id==='pant-cream'?creamLook:(p.line==='razone'||p.kind==='zip')?p.id+'.webp?r=2':studio(p.photo);
 // Keep the full colour and logo key for deep links, favourites and basket lines.
 // Only the catalogue and search results collapse variants into one style.
 function grouped(variants){
@@ -716,6 +717,7 @@ function setDrop(open){$('#drop').hidden=!open;$('.switch').setAttribute('aria-e
 function swapHash(hash){try{history.replaceState(null,'',hash)}catch{  }}
 function clearLink(){if(location.hash.startsWith('#vara/'))swapHash('#'+filter.line)}
 function hide(){
+ if(view==='idea'&&location.hash.startsWith('#hugmyndir/'))swapHash('#hugmyndir');
  setDrop(false);clearLink();if(panel.open)panel.close();document.body.classList.remove('lock');view='';origin='';prevView='';document.title=lineTitle();
 }
 function show(type,title,html,wide='',back=false){
@@ -791,7 +793,7 @@ function detail(key,preserve=false){
 function gallery(){
  const p=fromKey($('.detail').dataset.key), pics=p.id==='polo-brown'?[null,studio(4),studio(5)]:[null,modelSrc(p)];
  const jacket=p.kind==='jacket';
- if(jacket)pics.splice(0,2,modelSrc(p),p.id+'-hood.webp',null);
+ if(jacket)pics.splice(0,2,modelSrc(p),p.id+'-hood.webp?r=2',null);
  if(p.id==='zip-cream')pics.push(creamLook);
  if(p.id==='pant-ice')pics.push('zip-ice.webp','hood-ice.webp');
  photoNum=(photoNum+pics.length)%pics.length;
@@ -802,7 +804,7 @@ function gallery(){
  $('#gallery').innerHTML=(num===null?picture(p):'<img class="onfigure" src="'+num+'" alt="'+alt+'">'+caption)+
  '<div class="gallery-nav">'+ib('image-prev','back','Fyrri vörumynd','circle')+'<div class="between'+(jacket?' previews':'')+'">'+pics.map((x,i)=>{
    const label=views?views[i]:'Vörumynd '+(i+1);
-   const thumb=jacket?'<img src="'+(x||p.id+'-front.webp')+'" alt="">':'';
+   const thumb=jacket?'<img src="'+(x||p.id+'-front.webp?r=2')+'" alt="">':'';
    return '<button aria-label="'+label+'" title="'+label+'" aria-current="'+(i===photoNum)+'" data-a="imagemove" data-v="'+i+'">'+thumb+'</button>';
  }).join('')+'</div>'+ib('image-next','next','Næsta vörumynd','circle')+'</div>';
 }
@@ -973,6 +975,12 @@ function loadLink(){
  const hash=location.hash;
  const p=hash.startsWith('#vara/')&&fromKey(hash.slice(6));
  if(p){detail(p.key);return}
+ if(hash.startsWith('#hugmyndir/')){
+  const i=ideas.findIndex(idea=>hash==='#hugmyndir/'+idea.id);
+  changeLine('hugmyndir');
+  if(i>=0){openIdea(i);return}
+  swapHash('#hugmyndir');hide();return;
+ }
  hide();
  if(hash.startsWith('#vara/')&&hiddenKeys.has(hash.slice(6))){
   swapHash('#streetwear');changeLine('streetwear');$('#vorur').scrollIntoView();
