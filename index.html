@@ -442,7 +442,7 @@ const topics=[
 ];
 const colors={ice:['Ísblár','#d1eaf0'],black:['Svartur','#222120'],charcoal:['Dökkgrár','#565759'],brown:['Dökkbrúnn','#4a3026'],navy:['Dökkblár','#1d263d'],sand:['Sandlitur','#d8b998'],olive:['Ólífugrænn','#565c3d'],cream:['Kremhvítur','#eee0ca'],mint:['Mintugrænn','#a3e2d4'],pink:['Ljósbleikur','#fae0e6']};
 const lineNames={razone:'RAZONE',streetwear:'RAZONE Streetwear',hugmyndir:'Hugmyndir'};
-const ice=['Ísblár','#c9e0e8'],carbon=['Kolgrár','#383737'],oat=['Kremhvítur','#eee5d9'],ink=['Svartur','#1f1e21'];
+const ice=colors.ice,carbon=['Kolgrár','#383737'],oat=['Kremhvítur','#eee5d9'],ink=['Svartur','#1f1e21'];
 const ideas=[
  {id:'glacier-hood',group:'glacier',name:'Hettupeysa',caption:'Slitnir kantar, silfurlitað R-merki og fjórir hnoðnaglar á vasanum.',colors:[ice,carbon,oat]},
  {id:'glacier-zip',group:'glacier',name:'Rennd hettupeysa',caption:'Tvíátta rennilás og köflótt fóður í hettunni. Örlítið slit á stroffum og vösum.',colors:[ice,['Ljósgrár','#cac7c6'],['Dökkblár','#202a42']]},
@@ -455,7 +455,11 @@ const ideas=[
 const ideaStates=ideas.map(()=>({color:0,mode:0}));
 const ideaModes=['Flíkin','Á fyrirsætu'];
 let ideaIndex=0;
-const ideaSrc=(i,mode)=>'idea-'+ideas[i].id+'-'+ideaStates[i].color+'-'+mode+'.webp';
+function ideaSrc(i,mode){
+ const {id,colors}=ideas[i], {color}=ideaStates[i];
+ const variant=colors[color]===ice?'ice':color;
+ return 'idea-'+id+'-'+variant+'-'+mode+'.webp';
+}
 function ideaOptions(i,detail=false){
  const idea=ideas[i];
  return '<div class="idea-options" data-idea="'+i+'"><div class="tones" role="group" aria-label="Litur · '+idea.name+'">'+
@@ -508,7 +512,7 @@ function openIdea(i){
  $('#panelTitle').textContent=name;
  $('.idea-full').className='idea-full '+id;
  $('.idea-caption').textContent=caption;
- $('.idea-source').href='hugmyndir-'+(group||id)+'.webp';
+ $('.idea-source').href='hugmyndir-'+(group==='glacier'?'glacier-ice':group||id)+'.webp';
  $('.idea-choice').innerHTML=ideaOptions(ideaIndex,true);
  paintIdea(ideaIndex,panel);
  $('.idea-controls span').textContent=(ideaIndex+1)+' af '+ideas.length;
