@@ -191,8 +191,8 @@ body[data-line="razone"] .catalog{padding-bottom:clamp(30px,5vw,85px)}
 .detail:is([data-key*="-ice-"],[data-key*="-pink-"]) .detail-photo{grid-template-rows:minmax(0,1fr);padding:10px 0 54px}
 .detail-photo .crop.flat,.detail-photo .crop.flat img{height:100%;object-fit:contain}
 .detail:is([data-key*="-ice-"],[data-key*="-pink-"]) .onfigure{height:calc(100% - 54px)}
-.detail .detail-photo .onfigure[src="duo-blush.webp"]{height:calc(100% - 88px)}
-.detail-photo .onfigure[src="duo-blush.webp"]+.onmodel{top:auto;bottom:57px;background:transparent;color:var(--muted);line-height:18px;padding:6px 0;max-width:96%}
+.detail .detail-photo .onfigure[src="duo-ice-blush.webp"]{height:calc(100% - 88px)}
+.detail-photo .onfigure[src="duo-ice-blush.webp"]+.onmodel{top:auto;bottom:57px;background:transparent;color:var(--muted);line-height:18px;padding:6px 0;max-width:96%}
 .tile .wear.ice-model{object-position:50% 18%}
 .trio.ice button img{object-fit:cover;object-position:50% 30%;aspect-ratio:3/5}
 body[data-line="streetwear"] #grid .tones button{width:min(16.66%,32px)}
@@ -388,8 +388,8 @@ dialog.idea-view{width:min(94%,920px);height:fit-content;max-height:94dvh;margin
 <section class="hero" aria-label="RAZONE Streetwear" aria-roledescription="Myndasýning">
 <div class="hero-photo">
 <picture><source media="(max-width:700px)" srcset="simi.webp"><img src="herferd.webp" alt="Svört og dökkbrún hettupeysa með hvítu tvöföldu R-i í síðdegissól" class="current" fetchpriority="auto"></picture>
-<picture><source media="(max-width:700px)" srcset="duo-blush.webp"><img src="sea-blush.webp" alt="Mintugrænt og ljósbleikt hettusett" fetchpriority="low"></picture>
-<picture><source media="(max-width:700px)" srcset="studio-005.jpg"><img src="vollur.webp" alt="Dökkbrúnir kragabolir með ljósum köntum á íþróttavelli" fetchpriority="low"></picture>
+<picture><source media="(max-width:700px)" srcset="duo-ice-blush.webp"><img src="sea-ice-blush.webp" alt="Ísblátt og ljósbleikt hettusett" fetchpriority="low"></picture>
+<picture><source media="(max-width:700px)" srcset="polo-and-cream.webp"><img src="vollur.webp" alt="Dökkbrúnir kragabolir með ljósum köntum á íþróttavelli" fetchpriority="low"></picture>
 </div>
 <div class="headline" aria-live="polite" aria-atomic="true"><span id="overline" class="eyebrow">RAZONE &nbsp; / &nbsp; DROP 01</span>
 <h1 id="streetTitle">Streetwear</h1><button class="btn light" data-a="hero" id="heroAction">Skoða línuna</button></div>
@@ -433,7 +433,7 @@ const panel=$('#panel'), grid=$('#grid');
 const icon=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 const money=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' kr.';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const studio=i=>i===1?'duo-blush.webp':'studio-00'+i+'.jpg';
+const studio=i=>i===1?'duo-ice-blush.webp':i===5?'polo-and-cream.webp':'studio-00'+i+'.jpg';
 
 const topics=[
  ['RAZONE &nbsp; / &nbsp; DROP 01','Streetwear','Skoða línuna'],
@@ -529,8 +529,21 @@ const catalog={
 };
 const marks=['Án merkis','Einfalt R','Tvöfalt R'];
 const order=Object.keys(catalog);
+// Paused shades stay in the source catalogue and local storage for later restoration.
+const pausedShades=new Set(['mint']);
+const hiddenKeys=new Set();
+for(const kind of order){
+ const base=catalog[kind];
+ base.colors=base.colors.filter(col=>{
+  if(!pausedShades.has(col))return true;
+  const id=kind+'-'+col;
+  hiddenKeys.add(product(id).key);
+  if(kind==='tee')hiddenKeys.add(product(id,2).key);
+  return false;
+ });
+}
 const goods=order.flatMap(kind=>catalog[kind].colors.map(col=>kind+'-'+col));
-const preferred={jacket:'black',knit:'brown',crew:'cream',quarter:'navy',trouser:'black',zip:'cream',hood:'black',pant:'cream',tee:'mint',polo:'brown'};
+const preferred={jacket:'black',knit:'brown',crew:'cream',quarter:'navy',trouser:'black',zip:'cream',hood:'black',pant:'cream',tee:pausedShades.has('mint')?'ice':'mint',polo:'brown'};
 const chosen={};
 const images={
  'zip-cream':['zip',2061,763,31,0,665,763,84],
@@ -562,7 +575,7 @@ function product(id,m){
  const mark=kind==='trouser'?0:base.line==='razone'?1:kind==='tee'?(m===2?2:1):(dark||kind==='zip'||col==='cream'||col==='ice')?2:1;
  const info=kind==='tee'?(dark||col==='ice'?'Stórt merki fyrir miðju.':'Lítið merki á vinstra brjósti.'):'';
  const photo=col==='ice'||base.line==='razone'||kind==='zip'||id==='pant-cream'?null:kind==='polo'?4:kind==='tee'?(dark?3:2):dark?0:1;
- const index=kind==='tee'?mark-1:kind==='polo'?0:base.colors.indexOf(col)%2;
+ const index=kind==='tee'?mark-1:kind==='polo'?0:Number(col==='brown'||col==='pink');
  return {line:'streetwear',...base,id,kind,col,mark,photo,info,index,shade:colors[col][0],key:id+'-'+mark};
 }
 const all=goods.map(id=>product(id));
@@ -581,7 +594,10 @@ function picture(p){
 function read(key){
  try{const r=JSON.parse(localStorage.getItem('razone.'+key));return Array.isArray(r)?r:[]}catch{return []}
 }
-function write(key,v){try{localStorage.setItem('razone.'+key,JSON.stringify(v))}catch{}}
+function write(key,v){
+ const held=read(key).filter(row=>hiddenKeys.has(key==='cart'?row?.key:row));
+ try{localStorage.setItem('razone.'+key,JSON.stringify(v.concat(held)))}catch{}
+}
 let saved=read('saved').filter(k=>typeof k==='string'&&fromKey(k));
 let cart=read('cart').filter(l=>l&&typeof l.key==='string'&&fromKey(l.key)&&sizes.includes(l.size)&&Number.isInteger(l.qty)&&l.qty>0&&l.qty<=99);
 let filter={line:'razone',cat:'all',colors:[],sort:'default'},draft,photoNum=0,slide=0,pick=null,look=0,view='',origin='',prevView='',scrollPos=0,timer;
@@ -605,7 +621,7 @@ function toast(text){
  const box=$('#notice');box.textContent=text;box.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>box.classList.remove('on'),1700)
 }
 const creamLook='kremsett.webp';
-const modelSrc=p=>p.col==='ice'?variantAsset(p)+'.webp':p.id==='pant-cream'?creamLook:(p.line==='razone'||p.kind==='zip')?''+p.id+'.webp':studio(p.photo);
+const modelSrc=p=>p.col==='mint'&&p.kind!=='tee'?'duo-blush.webp':p.col==='ice'?variantAsset(p)+'.webp':p.id==='pant-cream'?creamLook:(p.line==='razone'||p.kind==='zip')?''+p.id+'.webp':studio(p.photo);
 // Keep the full colour and logo key for deep links, favourites and basket lines.
 // Only the catalogue and search results collapse variants into one style.
 function grouped(variants){
@@ -814,12 +830,12 @@ function add(key,both=false){
  storeCart()
 }
 const pages=[
- ['Svart og dökkbrúnt',['hood-black-2','hood-brown-2','pant-black-2','pant-brown-2']],
- ['Mintugrænt og ljósbleikt',['hood-mint-1','hood-pink-1','pant-mint-1','pant-pink-1']],
- ['Mintugrænir bolir',['tee-mint-1','tee-mint-2']],
- ['Dökkbrúnir bolir',['tee-brown-1','tee-brown-2']],
- ['Kragabolur og dökkbrúnar buxur',['polo-brown-2','pant-brown-2']],
- ['Kragabolur og mintugrænar buxur',['polo-brown-2','pant-mint-1']],
+ ['Svart og dökkbrúnt',['hood-black-2','hood-brown-2','pant-black-2','pant-brown-2'],0],
+ ['Ísblátt og ljósbleikt',['hood-ice-2','hood-pink-1','pant-ice-2','pant-pink-1'],1],
+ ...pausedShades.has('mint')?[]:[['Mintugrænir bolir',['tee-mint-1','tee-mint-2'],2]],
+ ['Dökkbrúnir bolir',['tee-brown-1','tee-brown-2'],3],
+ ['Kragabolur og dökkbrúnar buxur',['polo-brown-2','pant-brown-2'],4],
+ ['Kragabolur og kremhvítar buxur',['polo-brown-2','pant-cream-2'],5],
  ['Renndar hettupeysur',catalog.zip.colors.filter(c=>c!=='ice').map(c=>'zip-'+c+'-2'),'zip'],
  ['Kremhvítt sett',['zip-cream-2','pant-cream-2'],'cream'],
  ['Ísbláar hettupeysur og buxur',['zip-ice-2','hood-ice-2','pant-ice-2'],'ice'],
@@ -831,10 +847,10 @@ const pages=[
 ];
 function book(i=filter.line==='razone'?pages.findIndex(x=>x[2]==='knit'):location.hash==='#streetwear/ice'?pages.findIndex(x=>x[2]==='ice'):location.hash==='#streetwear/pink'?1:0){
  look=(i+pages.length)%pages.length;const [name,keys,layout]=pages[look];
- const photo=['knit','zip','ice'].includes(layout)?'<div class="trio '+layout+'">'+keys.map(key=>{const p=fromKey(key);return btn('product','<img src="'+modelSrc(p)+'" alt="'+p.name+' · '+p.shade+'">','',p.key)}).join('')+'</div>':'<img src="'+(layout==='cream'?creamLook:studio(look))+'" alt="'+name+'">';
+ const photo=['knit','zip','ice'].includes(layout)?'<div class="trio '+layout+'">'+keys.map(key=>{const p=fromKey(key);return btn('product','<img src="'+modelSrc(p)+'" alt="'+p.name+' · '+p.shade+'">','',p.key)}).join('')+'</div>':'<img src="'+(layout==='cream'?creamLook:studio(layout))+'" alt="'+name+'">';
  const products=keys.map(fromKey);
  const rows=layout==='ice'||products.every(p=>p.kind==='tee')?products:grouped(products);
- show('book','Myndabók','<div class="book-grid"><div class="look '+([2,3].includes(look)||['knit','zip','ice'].includes(layout)?'landscape':'')+'">'+photo+'<div class="arrows">'+ib('look-prev','back','Fyrri mynd','circle')+ib('look-next','next','Næsta mynd','circle')+'</div></div><div class="look-info"><span class="eyebrow">RAZONE &nbsp; / &nbsp; '+(look+1)+' af '+pages.length+'</span><h2>'+name+'</h2>'+rows.map(p=>listItem(p)).join('')+'</div></div>','book')
+ show('book','Myndabók','<div class="book-grid"><div class="look '+([2,3].includes(layout)||['knit','zip','ice'].includes(layout)?'landscape':'')+'">'+photo+'<div class="arrows">'+ib('look-prev','back','Fyrri mynd','circle')+ib('look-next','next','Næsta mynd','circle')+'</div></div><div class="look-info"><span class="eyebrow">RAZONE &nbsp; / &nbsp; '+(look+1)+' af '+pages.length+'</span><h2>'+name+'</h2>'+rows.map(p=>listItem(p)).join('')+'</div></div>','book')
 }
 function info(type){
  const texts={
@@ -872,7 +888,7 @@ function action(a,v,b){
  case 'slide':setSlide(+v);break;
  case 'next':setSlide(slide+1);break;
  case 'prev':setSlide(slide-1);break;
- case 'hero':if(slide===0)go();else if(slide===1)go('all',['mint','pink','ice']);else detail('polo-brown-2');break;
+ case 'hero':if(slide===0)go();else if(slide===1)go('all',['mint','pink','ice'].filter(c=>!pausedShades.has(c)));else detail('polo-brown-2');break;
  case 'category':filter.cat=v;renderGrid();break;
  case 'tone':selectVariant(fromKey(v),true);break;
  case 'go':go(v);break;
@@ -954,6 +970,10 @@ function loadLink(){
  const p=hash.startsWith('#vara/')&&fromKey(hash.slice(6));
  if(p){detail(p.key);return}
  hide();
+ if(hash.startsWith('#vara/')&&hiddenKeys.has(hash.slice(6))){
+  swapHash('#streetwear');changeLine('streetwear');$('#vorur').scrollIntoView();
+  toast('Þessi litur er ekki í boði í bili.');return;
+ }
  // A collection link can open a shared shade while keeping all swatches available.
  const streetShade=hash.match(/^#streetwear\/(ice|pink)$/)?.[1];
  if(streetShade){
