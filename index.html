@@ -3,28 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#f5f2eb">
 <meta name="description" content="RAZONE og RAZONE Streetwear. Ullarjakkar, prjónapeysur, sparibuxur, hettupeysur, víðar buxur og bolir.">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RAZONE og RAZONE Streetwear">
 <meta property="og:description" content="Ullarjakkar, prjónapeysur, sparibuxur, hettupeysur, víðar buxur og bolir. Forskoðun með prufukörfu.">
 <meta property="og:locale" content="is_IS">
-<meta property="og:image" content="https://johannbergur8.github.io/razone-preview/prjon-hero.webp?r=2">
+<meta property="og:image" content="https://johannbergur8.github.io/razone-preview/espresso.webp">
 <meta property="og:image:alt" content="Dökkbrún RAZONE-prjónapeysa">
 <meta name="twitter:card" content="summary_large_image">
 <title>RAZONE — Ullarjakkar, prjónapeysur og sparibuxur</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="DMSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" as="image" href="prjon-hero.webp?r=2">
+<link rel="preload" as="image" href="espresso.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff" href="fonts/BodoniModa_400Regular.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/CormorantGaramond_400Regular.woff" crossorigin>
 <style>@font-face{font-family:DM;src:url(DMSans_400Regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:DM;src:url(DMSans_700Bold.ttf);font-weight:700;font-display:swap}
 :root{--paper:#fffefa;--paper:#fff;--ink:#1c1a18;--soft:#f5f4f1;--line:#dfdcd7;--muted:#686560;--gutter:4.15vw;--inset:6.1vw;--head:76px;--gap:clamp(14px,1.55vw,32px);--block:clamp(42px,4vw,80px);font:100% DM,Arial,sans-serif;color:var(--ink);background:var(--paper);scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}body,h1,h2,h3,p,ul,fieldset{margin:0}img{display:block;width:100%}button,input,a,select,summary{font:inherit;color:inherit;touch-action:manipulation}button,input,select,fieldset{border:0;background:none;border-radius:0;padding:0}button,summary,select{cursor:pointer}a{color:inherit;text-decoration:none}button{line-height:1.25}button,summary,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #846443;outline-offset:3px}h1,h2,h3{font-weight:400;line-height:1.12;letter-spacing:-.05em;text-wrap:balance}h2{font-size:clamp(2rem,2.8vw,3.8rem)}h3{font-size:1.25rem}svg.library{position:absolute;width:0;height:0;overflow:hidden}.ic{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none}.skip{position:fixed;top:-80px;background:white;z-index:30;padding:12px}.skip:focus{top:0}body.lock{overflow:hidden}.mobile,[hidden]{display:none!important}
 .top{height:var(--head);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:sticky;top:0;background:var(--paper);z-index:8;padding:0 var(--gutter);box-shadow:0 1px 0 #00000008}.brand{width:clamp(157px,12.8vw,230px);display:block}.brand img{filter:brightness(0)}.navlinks,.utils,.switch,.mobile.left,.tool,.filters,.arrows,.ticks,.row,.between,.tabs,.tick,.catalog-top,.sizes,.actions,.swatches,.hero-bottom,.qty,.chips{display:flex;align-items:center}.navlinks{gap:clamp(18px,2.3vw,48px);font-size:.97rem;letter-spacing:-.02em}.navlinks>button{padding:14px 0;letter-spacing:-.018em}.switch{gap:7px}.switch .ic{width:15px;height:15px;stroke-width:1.8;transition:transform .2s}.switch[aria-expanded=true] .ic{transform:rotate(180deg)}.utils{justify-content:flex-end;gap:clamp(10px,1.15vw,30px);margin-right:-6px}.tool{position:relative;gap:7px;justify-content:center;min-width:36px;height:44px}.bag{padding:0 6px}.bag span{font-size:.95rem}.tool:hover,.navlinks button:hover,.drop button:hover,.filters:hover{color:#816857}.drop{position:absolute;top:100%;left:0;background:white;box-shadow:0 12px 18px #281c1210;padding:20px var(--gutter) 28px;min-width:290px;display:grid;text-align:left;gap:2px}.drop button,.linklist button{text-align:left;padding:12px 0}.drop button{display:flex;align-items:center;justify-content:space-between;gap:50px}.drop .ic{width:16px}.utils #savedDot{height:7px;width:7px;background:#5c392a;position:absolute;right:1px;top:6px;border-radius:50%}
 .hero,.feature{position:relative;overflow:hidden;isolation:isolate;background:#3c312b;color:white}.hero{height:clamp(440px,40vw,76svh);height:clamp(422px,40vw,69svh);max-height:880px;display:flex;align-items:center;touch-action:pan-y pinch-zoom}.hero-photo,.hero-photo img,.feature img,.hero:after,.feature:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:63% 12%;z-index:-2}.hero-photo img{opacity:0;transition:opacity .55s;z-index:0}.hero-photo .current{opacity:1}.hero:after,.feature:after{content:"";background:linear-gradient(90deg,rgba(18,11,6,.32),transparent 56%),linear-gradient(0deg,#10090642,transparent 32%);z-index:-1}.hero[data-slide="1"]:after{background:linear-gradient(90deg,#101b2670,transparent 62%),linear-gradient(0deg,#0003,transparent 28%)}
-.headline,.feature>div{margin-left:var(--inset);max-width:44vw}.headline{padding-top:1vw}.eyebrow{display:block;font-weight:700;letter-spacing:.19em;font-size:clamp(.79rem,.96vw,1rem);line-height:1.4}.headline h1,.feature h2{font-size:clamp(3.6rem,6.3vw,8.8rem);letter-spacing:-.067em;line-height:1.05;margin:14px 0 clamp(25px,2.3vw,44px) -.05em}.headline h1{font-weight:400}.btn{min-height:51px;padding:15px 32px;border-radius:2px;background:var(--ink);color:white;display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:1rem;letter-spacing:-.02em;transition:background .2s,color .2s}.btn:hover{background:#453730}.btn.light{background:#fff;color:#191715;min-width:169px}.btn.light:hover{background:#eee7dd}.btn.full{width:100%}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.ghost:hover{background:var(--soft)}.hero-bottom{position:absolute;left:var(--inset);right:var(--gutter);bottom:clamp(18px,2vw,42px);justify-content:space-between}.arrows{gap:10px}.circle{color:white;border:1px solid #ffffffab;background:#15131113;display:grid;place-items:center;border-radius:50%;width:43px;height:43px;transition:.2s}.circle .ic{width:20px;height:20px;stroke-width:1.5}.circle:hover{background:white;color:var(--ink)}.ticks{gap:7px}.tick{height:44px;width:clamp(35px,3vw,60px)}.tick:before{content:"";width:100%;height:2px;background:#ffffff61;transition:.2s}.tick[aria-current=true]:before,.tick:hover:before{background:white}
+.headline,.feature>div{margin-left:var(--inset);max-width:44vw}.headline{padding-top:1vw}.eyebrow{display:block;font-weight:700;letter-spacing:.19em;font-size:clamp(.79rem,.96vw,1rem);line-height:1.4}.headline h2,.feature h2{font-size:clamp(3.6rem,6.3vw,8.8rem);letter-spacing:-.067em;line-height:1.05;margin:14px 0 clamp(25px,2.3vw,44px) -.05em}.headline h2{font-weight:400}.btn{min-height:51px;padding:15px 32px;border-radius:2px;background:var(--ink);color:white;display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:1rem;letter-spacing:-.02em;transition:background .2s,color .2s}.btn:hover{background:#453730}.btn.light{background:#fff;color:#191715;min-width:169px}.btn.light:hover{background:#eee7dd}.btn.full{width:100%}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.ghost:hover{background:var(--soft)}.hero-bottom{position:absolute;left:var(--inset);right:var(--gutter);bottom:clamp(18px,2vw,42px);justify-content:space-between}.arrows{gap:10px}.circle{color:white;border:1px solid #ffffffab;background:#15131113;display:grid;place-items:center;border-radius:50%;width:43px;height:43px;transition:.2s}.circle .ic{width:20px;height:20px;stroke-width:1.5}.circle:hover{background:white;color:var(--ink)}.ticks{gap:7px}.tick{height:44px;width:clamp(35px,3vw,60px)}.tick:before{content:"";width:100%;height:2px;background:#ffffff61;transition:.2s}.tick[aria-current=true]:before,.tick:hover:before{background:white}
 .catalog{padding:0 var(--gutter) var(--block)}.catalog-top{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;padding:clamp(32px,2.95vw,64px) 0 clamp(22px,1.85vw,34px)}.catalog-top h2{font-size:clamp(2rem,2.65vw,3.5rem)}.tabs{gap:clamp(22px,2.35vw,52px);font-size:1rem}.tabs button{padding:10px 0 8px;color:#77736f;position:relative;letter-spacing:-.018em}.tabs button:after{content:"";position:absolute;bottom:2px;left:0;width:100%;height:1.5px;background:var(--ink);transform:scaleX(0);transition:transform .2s}.tabs button[aria-pressed=true],.tabs button:hover{color:var(--ink)}.tabs button[aria-pressed=true]:after{transform:scaleX(1)}.filters{gap:9px;justify-self:end;padding:10px 0}.filters .ic{width:20px;height:20px}.filters span:empty{display:none}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(32px,3.2vw,55px) var(--gap)}.item{position:relative;min-width:0}.item>a{display:block}.tile,.mini,.detail-photo{position:relative;background:var(--soft);isolation:isolate;overflow:hidden;display:grid;place-items:center}.tile{aspect-ratio:4/5}.crop{position:relative;display:block;overflow:hidden;mix-blend-mode:multiply;flex:none}.crop img{max-width:none;position:absolute;filter:brightness(1.06);pointer-events:none}.crop.pant img{filter:none}.wear{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.save{position:absolute;right:6px;top:5px;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;z-index:1}.save .ic{width:21px;height:21px;stroke-width:1.5}.save[aria-pressed=true] .ic,.tool[aria-pressed=true] .ic{fill:currentColor}.save:hover{background:#fff9}.item-info{padding:15px 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;letter-spacing:-.022em}.item-info h3{font-size:1.07rem;letter-spacing:-.025em}.item-info span{font-size:.975rem;white-space:nowrap}.shade{display:flex;gap:7px;color:var(--muted);font-size:.91rem;align-items:center;margin-top:6px}.dot{display:inline-block;border-radius:50%;width:12px;height:12px;background:var(--color);border:1px solid #0000000b;flex:none}.quick{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;background:#fffc;width:35px;height:35px;border-radius:50%}.quick svg{width:18px;height:18px}.quick:hover{background:white}
 @media(hover:hover) and (pointer:fine){.item:hover .wear{opacity:1}.item:hover .save{background:white}.quick{opacity:0;transform:translateY(4px);transition:.2s}.item:hover .quick,.item:focus-within .quick{opacity:1;transform:none}}
 .chips{gap:9px;flex-wrap:wrap;margin-bottom:20px}.chip{padding:7px 12px;background:var(--soft);display:flex;align-items:center;gap:7px;font-size:.92rem}.chip .ic{width:15px;height:15px}.textlink,.fine button{font-size:.9rem;text-decoration:underline;text-underline-offset:4px;padding:4px 0}.feature{min-height:360px;height:34vw;display:flex;align-items:center}.feature h2{font-size:clamp(3rem,5.2vw,6.5rem)}.foot-nav,.fine{display:flex;justify-content:space-between;gap:28px}footer{padding:clamp(40px,5vw,100px) var(--gutter) 25px;background:#211e1c;color:white}.foot-nav>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex:1}.foot-nav .foot-brand{flex:1.65}.foot-brand img{width:clamp(170px,15vw,270px)}.foot-brand span,.foot-nav button{color:#dfdbd6;font-size:.95rem;text-align:left}.foot-nav button:hover{text-decoration:underline;text-underline-offset:4px}.foot-nav h3{margin-bottom:8px;font-size:1.04rem;letter-spacing:-.01em}.fine{padding-top:24px;margin-top:60px;border-top:1px solid #ffffff36;color:#ccc7c1;font-size:.85rem}#notice{position:fixed;bottom:26px;left:50%;transform:translate(-50%,10px);padding:14px 22px;opacity:0;pointer-events:none;z-index:10;transition:.18s;background:#221f1c;color:white;max-width:calc(100% - 28px);text-align:center;width:max-content}#notice.on{opacity:1;transform:translate(-50%,0)}
@@ -64,15 +66,15 @@ dialog.product,dialog.book{margin:auto;width:min(1020px,94%);height:auto;max-hei
 .prose p{margin:0 0 16px}.prose h3{margin:26px 0 10px;letter-spacing:-.035em}.logos{display:flex;gap:24px;margin:18px 0}.logos img{height:28px;width:auto;filter:brightness(.12)}
 .tile .wear.portrait{width:185%;height:auto;top:0;left:var(--side);object-fit:contain}.tile .wear.leg{top:auto;bottom:0}
 @media(min-width:1700px){:root{--head:90px}.navlinks,.tabs,.filters,.btn{font-size:1.125rem}}
-@media(max-width:1050px){:root{--gutter:3.4vw;--head:68px}.navlinks{gap:18px}.navlinks>button{font-size:.9rem}.tabs{gap:21px}.item-info{flex-direction:column;gap:5px}.hero-photo img{object-position:59% top}.headline{margin-left:5vw}.headline h1{font-size:6.1vw}.hero{height:43vw;min-height:372px}.detail-text,.look-info{padding-inline:6%}.catalog-top{padding:29px 0 22px}.item-info h3{font-size:1rem}}
-@media(max-width:860px){.mobile{display:flex!important}.navlinks,.desktop,.drop{display:none!important}.mobile.left{margin-left:-7px;gap:3px}.utils{gap:3px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog-top{grid-template-columns:1fr auto auto}.hero{min-height:365px}.hero-photo img,.feature img{object-position:61% 0}.headline .btn.light{min-width:142px;min-height:46px;padding:12px 25px}.headline{padding:0}.headline h1{font-size:6.5vw}.feature{min-height:325px}.foot-nav{display:grid;grid-template-columns:1fr 1fr}.product .detail .mini{width:63px}.panel-top h2{font-size:1.35rem}.detail-text,.look-info{padding-inline:24px}.marks button{font-size:.84rem;gap:4px}.sizes{gap:4px}.detail-photo .crop{max-width:85%}}
+@media(max-width:1050px){:root{--gutter:3.4vw;--head:68px}.navlinks{gap:18px}.navlinks>button{font-size:.9rem}.tabs{gap:21px}.item-info{flex-direction:column;gap:5px}.hero-photo img{object-position:59% top}.headline{margin-left:5vw}.headline h2{font-size:6.1vw}.hero{height:43vw;min-height:372px}.detail-text,.look-info{padding-inline:6%}.catalog-top{padding:29px 0 22px}.item-info h3{font-size:1rem}}
+@media(max-width:860px){.mobile{display:flex!important}.navlinks,.desktop,.drop{display:none!important}.mobile.left{margin-left:-7px;gap:3px}.utils{gap:3px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog-top{grid-template-columns:1fr auto auto}.hero{min-height:365px}.hero-photo img,.feature img{object-position:61% 0}.headline .btn.light{min-width:142px;min-height:46px;padding:12px 25px}.headline{padding:0}.headline h2{font-size:6.5vw}.feature{min-height:325px}.foot-nav{display:grid;grid-template-columns:1fr 1fr}.product .detail .mini{width:63px}.panel-top h2{font-size:1.35rem}.detail-text,.look-info{padding-inline:24px}.marks button{font-size:.84rem;gap:4px}.sizes{gap:4px}.detail-photo .crop{max-width:85%}}
 @media(max-width:700px){
 :root{--gutter:4.25vw;--inset:5.5vw;--gap:11px;--head:63px}
 .top .brand{width:clamp(112px,31vw,150px)}.utils .ic,.mobile .ic{width:21px;height:21px}.bag{gap:4px}.bag span{font-size:.81rem}.top .tool{min-width:32px}.top button{padding-inline:3px}.top .mobile{margin-left:-5px}.top .utils{margin-right:-4px}
 .hero{min-height:435px;height:clamp(435px,123vw,70svh);max-height:660px;align-items:end}
 .hero-photo img{object-position:78% top}.hero[data-slide="1"] img{object-position:78% top}.hero[data-slide="2"] img{object-position:77% top}
 .hero:after,.hero[data-slide="1"]:after,.feature:after{background:linear-gradient(0deg,#100c09a6,#140e0940 40%,transparent 67%)}
-.headline{padding:0 0 73px;margin-left:var(--inset);max-width:90vw}.headline h1,.feature h2{font-size:clamp(3.5rem,12vw,4.6rem);margin:9px 0 19px -.04em}.eyebrow{font-size:.75rem;letter-spacing:.16em}.hero-bottom{bottom:14px;right:var(--inset)}.ticks{gap:5px}.tick{width:30px}.arrows{gap:8px}.circle{width:37px;height:37px}.circle .ic{width:17px}.btn.light{min-width:142px;padding:13px 24px;font-size:.92rem}
+.headline{padding:0 0 73px;margin-left:var(--inset);max-width:90vw}.headline h2,.feature h2{font-size:clamp(3.5rem,12vw,4.6rem);margin:9px 0 19px -.04em}.eyebrow{font-size:.75rem;letter-spacing:.16em}.hero-bottom{bottom:14px;right:var(--inset)}.ticks{gap:5px}.tick{width:30px}.arrows{gap:8px}.circle{width:37px;height:37px}.circle .ic{width:17px}.btn.light{min-width:142px;padding:13px 24px;font-size:.92rem}
 .catalog-top{grid-template-columns:1fr auto;gap:9px 0;padding:22px 0 14px}.catalog-top h2{font-size:1.92rem}.filters{font-size:.94rem;gap:7px}.filters .ic{width:18px}.tabs{grid-row:2;grid-column:1/-1;gap:clamp(14px,5.8vw,33px);font-size:.96rem;justify-content:flex-start;overflow-x:auto}.tabs button{padding:7px 0 9px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.save{right:1px;top:1px;width:36px;height:36px}.save .ic{width:18px;height:18px}.quick{width:28px;height:28px;bottom:7px;right:7px}.quick .ic{width:16px;height:16px}.item-info{padding:11px 0 0;gap:3px}.item-info h3,.item-info span{font-size:.95rem}.shade{font-size:.82rem;margin-top:5px;gap:5px}.shade .dot{width:10px;height:10px}.feature{min-height:390px;height:100vw;align-items:end}.feature img{object-position:78% top}.feature>div{margin:0 var(--inset) 36px;max-width:90%}.feature h2{font-size:3rem}
 .foot-nav{row-gap:32px;column-gap:16px}.foot-brand img{max-width:100%;width:142px}.foot-brand span,.foot-nav button,.foot-nav h3{font-size:.88rem}.foot-nav h3{font-weight:700}.fine{flex-direction:column;gap:12px;margin-top:28px;line-height:1.55}
 dialog{--pad:20px}dialog.product,dialog.book{max-height:100dvh;height:100dvh;width:100%;overscroll-behavior:contain}
@@ -80,7 +82,7 @@ dialog{--pad:20px}dialog.product,dialog.book{max-height:100dvh;height:100dvh;wid
 .detail-photo .crop{max-width:min(75%,34dvh)}.detail-photo .pant{max-width:min(63%,28dvh)}.detail-photo .tee,.detail-photo .polo{max-width:min(77%,37dvh)}
 .detail-text,.look-info{padding:23px var(--pad) 40px;overflow:visible}.titleline h2,.look-info h2{font-size:1.94rem}.titleline{margin-bottom:2px}.product .panel-top,.book .panel-top{position:sticky;top:0;left:0;right:auto;height:0;overflow:visible;padding:0 14px;align-items:flex-start;width:100%}.product .panel-top .tool,.book .panel-top .tool{margin-top:13px}.onmodel{top:auto;bottom:61px;padding:4px;font-size:.77rem;max-width:90%}.desc{margin-top:12px;font-size:.95rem}.opt{margin:17px 0}.sizes{gap:6px}.marks button{font-size:.9rem}.look{height:55dvh;max-height:125vw}.book-grid:has(.look.landscape) .look{height:74vw}.look-info .eyebrow{margin-top:0}.look-info h2{margin-bottom:14px}.tray,.pad{padding-inline:var(--pad)}.small-item .mini,.cart-item .mini{width:69px}.cart-item{gap:12px}.qty button{width:32px}.line-info .between{font-size:.94rem}.panel-top{padding-block:8px}.form .sort-opts button,.form .color-opts button{padding:14px 0}
 }
-@media(max-width:370px){.top .utils,.top .mobile{gap:0}.top .tool{min-width:30px}.ticks .tick{width:24px}.tabs{gap:16px;font-size:.9rem}.marks button{font-size:.82rem}.mini{width:60px}.bag{gap:2px}.headline h1{font-size:3rem}.foot-brand img{width:115px}.item-info h3{font-size:.9rem}}
+@media(max-width:370px){.top .utils,.top .mobile{gap:0}.top .tool{min-width:30px}.ticks .tick{width:24px}.tabs{gap:16px;font-size:.9rem}.marks button{font-size:.82rem}.mini{width:60px}.bag{gap:2px}.headline h2{font-size:3rem}.foot-brand img{width:115px}.item-info h3{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 @media(min-width:701px){
  dialog.product,.detail{height:min(725px,94dvh)}
@@ -145,11 +147,7 @@ picture{display:contents}
 .drop .line-option:not(:has(+.line-option)),.linklist .line-option:not(:has(+.line-option)){border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:17px}
 .foot-nav>div:not(.foot-brand) a{color:#dad7d3;font-size:.95rem}
 .foot-nav a:hover{color:#fff}
-body[data-line="razone"] :is(.hero,.street-book),body[data-line="streetwear"] :is(.knit-intro,.cross-line){display:none}
-.knit-intro{position:relative;isolation:isolate;display:flex;align-items:center;background:#362519;color:#fff;height:clamp(385px,40vw,90svh)}
-.knit-intro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% top;z-index:-2}
-.knit-intro .headline{padding:0}
-.knit-intro h1{font-size:clamp(3.2rem,5.7vw,8rem);line-height:1.01;letter-spacing:-.058em}
+body[data-line="razone"] :is(.street-intro,.street-book),body[data-line="streetwear"] :is(.knit-intro,.cross-line){display:none}
 body[data-line="razone"] .catalog{padding-bottom:clamp(30px,5vw,85px)}
 .crop:is(.jacket,.knit,.crew,.quarter,.trouser) img{filter:none}
 [data-style="jacket"] .tailored-model{object-position:center top}
@@ -206,12 +204,6 @@ body[data-line="streetwear"] #grid .tones button{width:min(16.66%,32px)}
 .trio.knit button img{aspect-ratio:490/793;object-fit:cover}
 .look:has(.trio.knit){background:var(--soft)}
 @media(max-width:760px){
- .knit-intro{height:clamp(406px,117vw,70svh);align-items:flex-end}
- .knit-intro>img{object-position:75% top}
- .knit-intro:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100b08ac,transparent 58%);z-index:-1}
- .knit-intro .headline{padding-bottom:29px;max-width:94%;margin-left:var(--inset)}
- .knit-intro h1{font-size:clamp(2.45rem,9.65vw,3.5rem);margin:.2em 0 .4em}
- .knit-intro .eyebrow{font-size:.69rem}
  .lines{gap:clamp(12px,4vw,32px);overflow-x:auto;justify-content:safe center}
  .lines a{font-size:.72rem;letter-spacing:.06em}
  .foot-nav>div:not(.foot-brand) a{font-size:.88rem}
@@ -329,6 +321,7 @@ dialog.idea-view{width:min(94%,920px);height:fit-content;max-height:94dvh;margin
 }
 </style>
 
+<link rel="stylesheet" href="forsida.css">
 </head>
 <body data-line="razone">
 <a class="skip" href="#vorur">Fara í vörulista</a>
@@ -344,21 +337,13 @@ dialog.idea-view{width:min(94%,920px);height:fit-content;max-height:94dvh;margin
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m3.5 12 5.5 5.5 11.5-12"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
 <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
-<symbol id="i-menu" viewBox="0 0 24 24"><path d="M1 6h22M1 12h22M1 18h22"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M1 8.5h22M1 15.5h22"/></symbol>
 </svg>
 <header class="site-head">
 <div class="top">
-<nav class="navlinks" aria-label="Aðalvalmynd">
-<button data-a="dropdown" class="switch" aria-expanded="false" aria-controls="drop">Verslun <svg class="ic"><use href="#i-down"/></svg></button>
-<button data-a="book">Myndabók</button><button data-a="about">Um RAZONE</button>
-</nav>
-<div class="mobile left">
-<button class="tool" aria-label="Opna valmynd" data-a="menu"><svg class="ic"><use href="#i-menu"/></svg></button>
-<button class="tool" aria-label="Leita" data-a="search"><svg class="ic"><use href="#i-search"/></svg></button>
-</div>
-<a class="brand" href="#" aria-label="RAZONE, heim" data-a="home"><img src="razone.svg" alt="Razone"></a>
+<button class="front-menu" data-a="menu" aria-label="Valmynd" aria-haspopup="dialog"><svg class="ic"><use href="#i-menu"/></svg><span>Valmynd</span></button>
+<a class="brand" href="#" aria-label="RAZONE, heim" data-a="home"><img src="r.svg" alt="Razone"></a>
 <nav class="utils" aria-label="Verkfæri">
-<button class="tool desktop" aria-label="Leita" data-a="search"><svg class="ic"><use href="#i-search"/></svg></button>
 <button class="tool" data-a="wishlist" aria-label="Óskalisti"><svg class="ic"><use href="#i-heart"/></svg><span id="savedDot" hidden></span></button>
 <button class="tool bag" data-a="cart" aria-label="Karfa"><svg class="ic"><use href="#i-bag"/></svg><span id="count">(0)</span></button>
 </nav>
@@ -376,28 +361,66 @@ dialog.idea-view{width:min(94%,920px);height:fit-content;max-height:94dvh;margin
 <p>Flíkurnar eru í mótun og eru ekki til sölu. Veldu lit til að skoða sniðið.</p>
 <div class="idea-grid"></div>
 </section>
-<section class="knit-intro" aria-label="RAZONE">
-<img src="prjon-hero.webp?r=2" alt="Dökkbrún rennd RAZONE-prjónapeysa með litlu útsaumuðu R-i" fetchpriority="high">
-<div class="headline">
-<span class="eyebrow">RAZONE &nbsp; / &nbsp; NÝJAR VÖRUR</span>
-<h1>Peysur, jakkar<br>og sparibuxur</h1>
-<button data-a="go" data-v="all" class="btn light">Skoða vörurnar</button>
-</div>
+<section class="campaign knit-intro" data-collection="razone" aria-label="Rennd prjónapeysa, dökkbrún" data-photo="0">
+  <div class="campaign-art">
+    <div class="campaign-scene campaign-flat" aria-hidden="false">
+      <div class="campaign-word" aria-hidden="true"><svg viewBox="0 0 8490 1580" preserveAspectRatio="none"><text x="-62" y="1530" font-size="2000" textLength="8641" lengthAdjust="spacingAndGlyphs">RAZONE</text></svg></div>
+      <div class="campaign-piece"><img src="espresso.webp" width="1122" height="1402" alt="Dökkbrún rennd prjónapeysa með uppbrettum kraga og litlu R á brjósti" fetchpriority="high" draggable="false"></div>
+    </div>
+    <div class="campaign-scene campaign-close" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="detail-phone.webp"><img src="detail.webp" alt="Rifprjón, rennilás og útsaumað R í hlýjum brúnum lit" fetchpriority="low" draggable="false"></picture>
+    </div>
+    <div class="campaign-scene campaign-look" aria-hidden="true">
+      <img src="prjon-hero.webp?r=2" alt="Rennda prjónapeysan á fyrirsætu með dökkum sparibuxum" fetchpriority="low" draggable="false">
+    </div>
+  </div>
+  <div class="campaign-copy">
+    <span class="campaign-label">Prjónalínan</span>
+    <h1>Rennd prjónapeysa</h1>
+    <a href="#vara/knit-brown-1" class="btn campaign-buy" data-a="product" data-v="knit-brown-1" aria-haspopup="dialog">Skoða vöru</a>
+  </div>
+  <div class="campaign-views" role="group" aria-label="Veldu mynd af peysunni">
+    <button type="button" data-shot="0" aria-label="Flíkin" title="Flíkin" aria-pressed="true"><img src="espresso.webp" alt="" draggable="false"></button>
+    <button type="button" data-shot="1" aria-label="Nærmynd af prjóninu" title="Nærmynd af prjóninu" aria-pressed="false"><picture><source media="(max-aspect-ratio:1/1)" srcset="detail-phone.webp"><img src="detail.webp" alt="" fetchpriority="low" draggable="false"></picture></button>
+    <button type="button" data-shot="2" aria-label="Á fyrirsætu" title="Á fyrirsætu" aria-pressed="false"><img src="prjon-hero.webp?r=2" alt="" fetchpriority="low" draggable="false"></button>
+  </div>
+  <button class="campaign-jump" aria-label="Skruna að vörunum">Skruna</button>
 </section>
-<section class="hero" aria-label="RAZONE Streetwear" aria-roledescription="Myndasýning">
-<div class="hero-photo">
-<picture><source media="(max-width:700px)" srcset="simi.webp"><img src="herferd.webp" alt="Svört og dökkbrún hettupeysa með hvítu tvöföldu R-i í síðdegissól" class="current" fetchpriority="auto"></picture>
-<picture><source media="(max-width:700px)" srcset="duo-ice-blush.webp?r=2"><img src="sea-ice-blush.webp?r=2" alt="Ísblátt og ljósbleikt hettusett" fetchpriority="low"></picture>
-<picture><source media="(max-width:700px)" srcset="polo-and-cream.webp?r=2"><img src="vollur.webp" alt="Dökkbrúnir kragabolir með ljósum köntum á íþróttavelli" fetchpriority="low"></picture>
-</div>
-<div class="headline" aria-live="polite" aria-atomic="true"><span id="overline" class="eyebrow">RAZONE &nbsp; / &nbsp; DROP 01</span>
-<h1 id="streetTitle">Streetwear</h1><button class="btn light" data-a="hero" id="heroAction">Skoða línuna</button></div>
-<div class="hero-bottom"><div id="ticks" class="ticks" aria-label="Veldu mynd"></div><div class="arrows">
-<button class="circle" data-a="prev" aria-label="Fyrri mynd"><svg class="ic"><use href="#i-back"/></svg></button>
-<button class="circle" data-a="next" aria-label="Næsta mynd"><svg class="ic"><use href="#i-next"/></svg></button>
-</div></div>
+<section class="campaign street-intro" data-collection="streetwear" aria-label="Svört RAZONE Streetwear hettupeysa" data-photo="0">
+  <div class="campaign-art">
+    <div class="campaign-scene campaign-flat" aria-hidden="false">
+      <div class="campaign-word" aria-hidden="true"><svg viewBox="0 0 8490 1580" preserveAspectRatio="none"><text x="-62" y="1530" font-size="2000" textLength="8641" lengthAdjust="spacingAndGlyphs">RAZONE</text></svg></div>
+      <div class="campaign-piece">
+        <svg class="pullover" role="img" aria-label="Svört hettupeysa með djúpri hettu og tvöföldu hvítu R á vinstra brjósti" viewBox="8 0 818 942">
+          <defs>
+            <clipPath id="pullover-frame">
+              <path d="M485 24 Q549 28 579 46 Q592 52 595 66 Q601 97 602 151 Q603 170 591 179 Q657 215 674 247 Q694 274 712 313 L712 316 Q727 340 752 410 Q795 537 802 591 Q817 667 811 768 Q813 801 806 840 Q797 852 792 903 Q791 909 789 910 L714 910 Q710 908 709 903 Q703 870 697 854 L693 849 Q680 814 671 770 L653 846 Q652 848 646 847 H215 Q211 848 210 844 L190 769 Q174 830 163 850 Q153 857 145 902 Q144 911 139 910 L57 910 Q52 911 52 903 Q47 858 37 848 Q30 845 24 777 Q20 734 32 685 Q67 515 102 434 Q123 378 154 316 Q153 312 182 264 Q211 216 277 180 Q260 176 264 140 L269 83 Q270 59 287 49 Q331 26 400 24 Q449 22 485 24Z"/>
+            </clipPath>
+          </defs>
+          <image href="dokkar.webp?r=2" clip-path="url(#pullover-frame)" x="-20" width="1670" height="942"/>
+        </svg>
+      </div>
+    </div>
+    <div class="campaign-scene campaign-close" aria-hidden="true">
+      <picture><img src="hetta.webp" alt="Nærmynd af efninu þar sem kantar hettunnar mætast í hálsmálinu" fetchpriority="low" draggable="false"></picture>
+    </div>
+    <div class="campaign-scene campaign-look" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="simi.webp"><img src="herferd.webp" alt="Svarta hettupeysan á fyrirsætunni til vinstri og dökkbrúna peysan til hægri" fetchpriority="low" draggable="false"></picture>
+    </div>
+  </div>
+  <div class="campaign-copy">
+    <span class="campaign-label">Streetwear</span>
+    <h1>Svört hettupeysa</h1>
+    <a href="#vara/hood-black-2" class="btn campaign-buy" data-a="product" data-v="hood-black-2" aria-haspopup="dialog">Skoða vöru</a>
+  </div>
+  <div class="campaign-views" role="group" aria-label="Veldu mynd af hettupeysunni">
+    <button type="button" data-shot="0" aria-label="Flíkin" title="Flíkin" aria-pressed="true"><span class="street-thumb"><img src="dokkar.webp?r=2" alt="" draggable="false"></span></button>
+    <button type="button" data-shot="1" aria-label="Nærmynd af hettunni" title="Nærmynd af hettunni" aria-pressed="false"><img src="hetta.webp" alt="" fetchpriority="low" draggable="false"></button>
+    <button type="button" data-shot="2" aria-label="Á fyrirsætu" title="Á fyrirsætu" aria-pressed="false"><img src="simi.webp" alt="" fetchpriority="low" draggable="false"></button>
+  </div>
+  <button class="campaign-jump" aria-label="Skruna að vörunum">Skruna</button>
 </section>
-<section class="catalog" id="vorur" aria-label="Vörulisti">
+<section class="catalog" id="vorur" tabindex="-1" aria-label="Vörulisti">
 <div class="catalog-top">
 <h2 id="listname">Vörurnar</h2><div class="tabs" id="tabs" role="group" aria-label="Vöruflokkar"></div>
 <button class="filters" data-a="filter"><svg class="ic"><use href="#i-filter"/></svg><span>Sía</span><span id="filtersApplied"></span></button>
@@ -409,9 +432,18 @@ dialog.idea-view{width:min(94%,920px);height:fit-content;max-height:94dvh;margin
 <picture><source media="(max-width:700px)" srcset="simi.webp"><img src="herferd.webp" alt="Svartar og dökkbrúnar hettupeysur" loading="lazy"></picture>
 <div><span class="eyebrow">RAZONE</span><h2>Streetwear</h2><a class="btn light" href="#streetwear">Skoða línuna</a></div>
 </section>
-<section class="feature street-book">
-<picture><source media="(max-width:700px)" srcset="studio-004.jpg"><img src="vollur.webp" alt="Kragabolir úr fyrstu línunni" loading="lazy"></picture>
-<div><span class="eyebrow">RAZONE &nbsp; / &nbsp; STÚDÍÓ</span><h2>Myndabók</h2><button class="btn light" data-a="book">Skoða myndir</button></div>
+<section class="hero street-book" aria-label="Myndabók og litir" aria-roledescription="Myndasýning">
+<div class="hero-photo">
+<picture><source media="(max-width:700px)" srcset="simi.webp"><img loading="lazy" src="herferd.webp" alt="Svört og dökkbrún hettupeysa með hvítu tvöföldu R-i í síðdegissól" class="current" fetchpriority="low"></picture>
+<picture><source media="(max-width:700px)" srcset="duo-ice-blush.webp?r=2"><img loading="lazy" src="sea-ice-blush.webp?r=2" alt="Ísblátt og ljósbleikt hettusett" fetchpriority="low"></picture>
+<picture><source media="(max-width:700px)" srcset="polo-and-cream.webp?r=2"><img loading="lazy" src="vollur.webp" alt="Dökkbrúnir kragabolir með ljósum köntum á íþróttavelli" fetchpriority="low"></picture>
+</div>
+<div class="headline" aria-live="polite" aria-atomic="true"><span id="overline" class="eyebrow">RAZONE &nbsp; / &nbsp; STÚDÍÓ</span>
+<h2 id="streetTitle">Myndabók</h2><button class="btn light" data-a="hero" id="heroAction">Skoða myndir</button></div>
+<div class="hero-bottom"><div id="ticks" class="ticks" aria-label="Veldu mynd"></div><div class="arrows">
+<button class="circle" data-a="prev" aria-label="Fyrri mynd"><svg class="ic"><use href="#i-back"/></svg></button>
+<button class="circle" data-a="next" aria-label="Næsta mynd"><svg class="ic"><use href="#i-next"/></svg></button>
+</div></div>
 </section>
 </main>
 <footer>
@@ -435,7 +467,7 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const studio=i=>i===1?'duo-ice-blush.webp?r=2':i===5?'polo-and-cream.webp?r=2':'studio-00'+i+'.jpg';
 
 const topics=[
- ['RAZONE &nbsp; / &nbsp; DROP 01','Streetwear','Skoða línuna'],
+ ['RAZONE &nbsp; / &nbsp; STÚDÍÓ','Myndabók','Skoða myndir'],
  ['RAZONE &nbsp; / &nbsp; VIÐ SJÓINN','Pastellitir','Skoða litina'],
  ['RAZONE &nbsp; / &nbsp; Á VELLINUM','Kragabolur','Skoða bolinn']
 ];
@@ -615,7 +647,7 @@ function saveBtn(p,style='save'){
 }
 function sync(){
  const n=cart.reduce((s,l)=>s+l.qty,0);
- $('#count').textContent='('+n+')';$('.bag').setAttribute('aria-label','Karfa ('+n+')');
+ $('#count').hidden=!n;$('#count').textContent='('+n+')';$('.bag').setAttribute('aria-label','Karfa ('+n+')');
  $('#savedDot').hidden=!saved.length;
  $$('[data-a="heart"]').forEach(b=>{
  const on=saved.includes(b.dataset.v), p=fromKey(b.dataset.v);
@@ -674,13 +706,18 @@ function lineNavigation(){
  $('.skip').href=gallery?'#hugmyndir':'#vorur';
  $('.skip').textContent=gallery?'Fara í hugmyndir':'Fara í vörulista';
  document.body.setAttribute('data-line',filter.line);
+ const lineBar=$('#lines');
+ if(gallery)$('.site-head').append(lineBar);
+ else $('#vorur').before(lineBar);
+ $('meta[name=theme-color]').content=street?'#292929':gallery?'#ffffff':'#f5f2eb';
+ document.dispatchEvent(new Event('collectionchange'));
  document.title=lineTitle();
  $$('#lines a').forEach(el=>{
   if(el.hash==='#'+filter.line)el.setAttribute('aria-current','page');
   else el.removeAttribute('aria-current');
  });
  $('#drop').innerHTML=lineMenu()+categories().map(([k,v])=>btn('go',v+icon('next'),'',k)).join('');
- $('#listname').textContent=street?'Vörurnar':'RAZONE';
+ $('#listname').textContent=street?'Vörurnar':'Fatalínan';
 }
 function changeLine(line){
  if(!Object.hasOwn(lineNames,line))return;
@@ -713,8 +750,24 @@ const sortNames={default:'Sjálfgefið',asc:'Lægsta verð fyrst',desc:'Hæsta v
 function filters(){
  show('filter','Sía og raða','<div class="pad form"><h3>Litur</h3><div class="color-opts">'+Object.keys(colors).filter(c=>all.some(p=>p.line===filter.line&&p.col===c)).map(c=>'<button data-a="fcolor" data-v="'+c+'" aria-pressed="'+draft.colors.includes(c)+'">'+swatch(c)+colors[c][0]+icon('check')+'</button>').join('')+'</div><h3>Raða eftir</h3><div class="sort-opts">'+Object.entries(sortNames).map(([k,v])=>'<button data-a="sort" data-v="'+k+'" aria-pressed="'+(draft.sort===k)+'">'+v+icon('check')+'</button>').join('')+'</div></div><div class="tray">'+btn('reset','Hreinsa','textlink')+btn('apply','Sýna vörur ('+matches(draft).length+')','btn')+'</div>');
 }
-function setDrop(open){$('#drop').hidden=!open;$('.switch').setAttribute('aria-expanded',open)}
-function swapHash(hash){try{history.replaceState(null,'',hash)}catch{  }}
+function setDrop(open){$('#drop').hidden=!open;$('.switch')?.setAttribute('aria-expanded',open)}
+function swapHash(hash){
+ try{history.replaceState(hash.startsWith('#vara/')?history.state:null,'',hash)}catch{}
+}
+let productReturn=null;
+function beginProduct(key){
+ const ref={url:location.href,y:scrollY};
+ try{
+  history.pushState({rzProduct:ref},'','#vara/'+key);
+  productReturn=ref;
+ }catch{}
+}
+function dismiss(){
+ if(view==='product'&&history.state?.rzProduct&&productReturn){
+  history.back();return;
+ }
+ hide();
+}
 function clearLink(){if(location.hash.startsWith('#vara/'))swapHash('#'+filter.line)}
 function hide(){
  if(view==='idea'&&location.hash.startsWith('#hugmyndir/'))swapHash('#hugmyndir');
@@ -783,7 +836,7 @@ function detail(key,preserve=false){
  document.title=p.name+' · '+p.shade+' — RAZONE';
  const more=p.kind==='tee'?'<div class="opt"><strong>Merki</strong><div class="marks">'+[1,2].map(m=>'<button data-a="variant" data-v="'+product(p.id,m).key+'" aria-pressed="'+(p.mark===m)+'"><img alt="" src="'+(m===1?'r':'rr')+'.svg">'+marks[m]+'</button>').join('')+'</div></div>':'';
  const set=pairing(p);
- const fields='<div class="detail-text"><span class="eyebrow detail-line">'+lineNames[p.line]+'</span><div class="titleline"><h2>'+p.name+'</h2>'+saveBtn(p,'tool')+'</div><p class="amount">'+money(p.price)+'</p><p class="desc">'+p.desc+' '+p.info+'</p>'+
+ const fields='<div class="detail-text"><span class="eyebrow detail-line">'+lineNames[p.line]+'</span><div class="titleline"><h2>'+p.name+'</h2>'+saveBtn(p,'tool')+'</div><p class="amount">'+money(p.price)+'</p><p class="desc">'+(p.id==='hood-black'?p.desc.replace('Hvítt R','Tvöfalt hvítt R'):p.desc)+' '+p.info+'</p>'+
  '<div class="opt"><strong>Litur</strong> &nbsp; '+p.shade+'<div class="swatches">'+p.colors.map(c=>'<button data-a="variant" data-v="'+product(p.kind+'-'+c,p.mark).key+'" aria-pressed="'+(p.col===c)+'" aria-label="'+colors[c][0]+'" title="'+colors[c][0]+'">'+swatch(c)+'</button>').join('')+'</div></div>'+more+
  sizeOptions(p)+
  btn('add','Setja í körfu','btn full',p.key)+'<p class="note">Prufuverð · Verslunin er í forskoðun.</p>'+set+'</div>';
@@ -794,14 +847,17 @@ function gallery(){
  const p=fromKey($('.detail').dataset.key), pics=p.id==='polo-brown'?[null,studio(4),studio(5)]:[null,modelSrc(p)];
  const jacket=p.kind==='jacket';
  if(jacket)pics.splice(0,2,modelSrc(p),p.id+'-hood.webp?r=2',null);
+ if(p.id==='knit-brown')pics.push('detail-phone.webp');
+ if(p.id==='hood-black')pics.push('hetta.webp');
  if(p.id==='zip-cream')pics.push(creamLook);
  if(p.id==='pant-ice')pics.push('zip-ice.webp','hood-ice.webp');
  photoNum=(photoNum+pics.length)%pics.length;
  const num=pics[photoNum],place=p.index?'hægra':'vinstra';
- const caption=p.kind==='polo'||p.photo===null?'':('<span class="onmodel">Flíkin er '+place+' megin á myndinni</span>');
+ const caption=num==='hetta.webp'||p.kind==='polo'||p.photo===null?'':('<span class="onmodel">Flíkin er '+place+' megin á myndinni</span>');
  const views=jacket?['Með prjónapeysu','Með hettupeysu','Jakkinn einn']:null;
- const alt=jacket?p.name+' · '+p.shade+' · '+views[photoNum]:num===creamLook?'Kremhvít rennd hettupeysa og víðar buxur á fyrirsætu':p.name+' · '+p.shade+' á fyrirsætu';
- $('#gallery').innerHTML=(num===null?picture(p):'<img class="onfigure" src="'+num+'" alt="'+alt+'">'+caption)+
+ const isMacro=num==='detail-phone.webp'||num==='hetta.webp';
+ const alt=num==='hetta.webp'?'Hugmyndamynd af hálsmáli og hettu':isMacro?'Rifprjón, rennilás og útsaumað R':jacket?p.name+' · '+p.shade+' · '+views[photoNum]:num===creamLook?'Kremhvít rennd hettupeysa og víðar buxur á fyrirsætu':p.name+' · '+p.shade+' á fyrirsætu';
+ $('#gallery').innerHTML=(num===null?picture(p):'<img class="onfigure'+(isMacro?' knit-detail':'')+'" src="'+num+'" alt="'+alt+'">'+caption)+
  '<div class="gallery-nav">'+ib('image-prev','back','Fyrri vörumynd','circle')+'<div class="between'+(jacket?' previews':'')+'">'+pics.map((x,i)=>{
    const label=views?views[i]:'Vörumynd '+(i+1);
    const thumb=jacket?'<img src="'+(x||p.id+'-front.webp?r=2')+'" alt="">':'';
@@ -869,7 +925,7 @@ function info(type){
  show(type,title,'<div class="prose pad">'+body+'</div>','',prevView==='product'||prevView==='menu');
 }
 function menu(){
- show('menu','Valmynd','<div class="pad linklist">'+$('#drop').innerHTML+btn('book','Myndabók'+icon('next'))+btn('about','Um RAZONE'+icon('next'))+'</div>')
+ show('menu','Valmynd','<div class="pad linklist">'+btn('search','Leita'+icon('search'))+$('#drop').innerHTML+btn('book','Myndabók'+icon('next'))+btn('about','Um RAZONE'+icon('next'))+'</div>')
 }
 let lastKey='',lastFocus;
 function goBack(){
@@ -880,7 +936,7 @@ function goBack(){
 function action(a,v,b){
  switch(a){
  case 'line':hide();swapHash('#'+v);changeLine(v);window.scrollTo({top:0,behavior:'instant'});break;
- case 'home':hide();if(filter.line==='hugmyndir')changeLine('razone');swapHash('#'+filter.line);window.scrollTo({top:0,behavior:'instant'});break;
+ case 'home':hide();if(filter.line!=='razone')changeLine('razone');swapHash('#'+filter.line);window.scrollTo({top:0,behavior:'instant'});break;
  case 'idea':openIdea(+v);break;
  case 'idea-color':setIdeaOption(b,'color',+v);break;
  case 'idea-mode':setIdeaOption(b,'mode',+v);break;
@@ -888,13 +944,13 @@ function action(a,v,b){
  case 'idea-next':openIdea(ideaIndex+1);break;
  case 'menu':menu();break;
  case 'dropdown':setDrop($('#drop').hidden);break;
- case 'close':hide();break;
+ case 'close':dismiss();break;
  case 'return':goBack();break;
  case 'search':query='';search();break;
  case 'slide':setSlide(+v);break;
  case 'next':setSlide(slide+1);break;
  case 'prev':setSlide(slide-1);break;
- case 'hero':if(slide===0)go();else if(slide===1)go('all',['mint','pink','ice'].filter(c=>!pausedShades.has(c)));else detail('polo-brown-2');break;
+ case 'hero':if(slide===0)book();else if(slide===1)go('all',['mint','pink','ice'].filter(c=>!pausedShades.has(c)));else detail('polo-brown-2');break;
  case 'category':filter.cat=v;renderGrid();break;
  case 'tone':selectVariant(fromKey(v),true);break;
  case 'go':go(v);break;
@@ -910,7 +966,7 @@ function action(a,v,b){
  case 'heart':
  const has=saved.includes(v);saved=has?saved.filter(k=>k!==v):[...saved,v];write('saved',saved);sync();
  if(view==='wishlist')wish();if(!view)toast(has?'Fjarlægt af óskalista':'Vistað á óskalista');break;
- case 'product':if(view==='product'){const parent=origin;view=parent;detail(v)}else detail(v);break;
+ case 'product':if(!panel.open&&fromKey(v))beginProduct(v);if(view==='product'){const parent=origin;view=parent;detail(v)}else detail(v);break;
  case 'variant':{const y=panel.scrollTop,z=$('.detail-text').scrollTop;detail(v,true);panel.scrollTop=y;$('.detail-text').scrollTop=z;break}
  case 'size':case 'pair-size':
  if(a==='size')pick=v;else pairSize=v;
@@ -953,8 +1009,8 @@ document.addEventListener('click',ev=>{
  if(!b.isConnected&&a==='category')$('#tabs button[aria-pressed=true]').focus({preventScroll:true});
  }
 });
-panel.addEventListener('click',e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hide()}});
-panel.addEventListener('cancel',e=>{e.preventDefault();hide()});
+panel.addEventListener('click',e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()}});
+panel.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
 panel.addEventListener('close',()=>{if(!panel.open){panel.innerHTML='';lastFocus?.focus({preventScroll:true})}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')setDrop(false);
@@ -1006,9 +1062,16 @@ function loadLink(){
  if(hash==='#vorur'||hash==='#razone-vorur'||shade)$('#vorur').scrollIntoView();
  else if(hash)window.scrollTo({top:0,behavior:'instant'});
 }
-window.addEventListener('hashchange',loadLink);
+window.addEventListener('hashchange',()=>{
+ if(productReturn&&view==='product'&&location.href===productReturn.url){
+  const {y}=productReturn;productReturn=null;hide();window.scrollTo(0,y);return;
+ }
+ productReturn=history.state?.rzProduct||null;
+ loadLink();
+});
 lineNavigation();setSlide(0);renderGrid();sync();
 if(location.hash)loadLink();
 
 </script>
+<script src="forsida.js"></script>
 </body></html>
